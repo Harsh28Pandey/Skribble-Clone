@@ -78,9 +78,13 @@ export function createAppServer() {
   return { app, server, io, roomManager };
 }
 
+const instance = createAppServer();
+
 if (require.main === module) {
   const { server } = createAppServer();
   server.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
   });
 }
+
+export default instance.app;
