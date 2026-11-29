@@ -2,7 +2,7 @@
 
 A complete, real-time multiplayer drawing and guessing game built with React, TypeScript, HTML5 Canvas, Node.js, Express, and Socket.IO.
 
-**Live URL:** https://your-skribbl-clone.onrender.com
+**Live URL:** https://skribble-clone-gilt.vercel.app/
 
 ## Overview
 
@@ -51,6 +51,9 @@ skribbl-clone/
 ├── server/
 │   ├── package.json
 │   ├── tsconfig.json
+│   ├── vercel.json
+│   ├── api/
+│   │   └── index.js
 │   └── src/
 │       ├── index.ts
 │       ├── config.ts
@@ -174,9 +177,19 @@ Because Vercel hosts static frontends and serverless functions rather than persi
 3. **Allow the Vercel origin on the backend**:
    - In Render's Environment settings for the backend service, set **`CLIENT_ORIGIN`** = `https://your-vercel-app.vercel.app` (supports comma-separated origins for multiple frontends).
 
+### Option C: Server Backend Project on Vercel (`server/vercel.json`)
+
+A backend-specific [server/vercel.json](server/vercel.json) and [server/api/index.js](server/api/index.js) are also included (with Fluid Compute enabled) if you deploy `server/` as a standalone Vercel project:
+
+1. Create a Vercel project with **Root Directory** set to `server`.
+2. Set `CLIENT_ORIGIN` on the backend project to your frontend Vercel URL.
+3. On the frontend Vercel project, set `VITE_SERVER_URL` to the backend URL and `VITE_WS_ONLY=true` (Vercel WebSockets require WebSocket transport directly rather than HTTP long-polling).
+
+> **Important limitation for Vercel backend:** Vercel Functions are ephemeral and do not share in-memory `RoomManager` state across instances or survive past the function max duration (`300s` on Hobby). Because this assignment stores all rooms and game state in server memory without Redis/database persistence, **Option A or Option B (Render/Railway)** is strongly recommended for real multiplayer gameplay.
+
 ### Platform Notes
 
-- **WebSockets:** Render supports persistent WebSocket connections natively. Serverless platforms such as Vercel and Netlify Functions do not support long-lived stateful Socket.IO servers, so the Socket.IO backend must live on Render, Railway, or another persistent Node host when the frontend is hosted on Vercel.
+- **WebSockets & In-Memory State:** Render and Railway run a single persistent Node.js process, keeping WebSockets and in-memory rooms alive across the entire game. While Vercel Functions with Fluid Compute support WebSockets, multi-instance routing and `300s` Hobby duration limits make an external store (such as Redis) necessary for reliable stateful multiplayer on Vercel.
 - **Cold Start:** On Render's free tier, the service spins down after inactivity and may take 30-60 seconds to wake on the first request.
 
 ## Known Limitations
