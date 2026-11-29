@@ -40,7 +40,7 @@ Players create private or public rooms, configure game rules, take turns drawing
 - **Data:** Categorized JSON word banks (`server/src/data/words.json` in English + `server/src/data/words-locales.json` for Spanish, French, German, and Hindi/Hinglish across 7 categories)
 - **Testing:** Vitest, `socket.io-client`
 
-## Folder Structure
+<!-- ## Folder Structure
 
 ```text
 skribbl-clone/
@@ -108,7 +108,7 @@ skribbl-clone/
             ├── ReplayModal.tsx
             ├── Leaderboard.tsx
             └── SettingsForm.tsx
-```
+``` -->
 
 ## Local Setup
 
@@ -148,7 +148,7 @@ skribbl-clone/
 4. Each turn, the drawer picks 1 word within 15 seconds and draws it while guessers submit answers in the chat box.
 5. After everyone draws across all configured rounds, the podium and full leaderboard announce the winner.
 
-## Deployment (Render & Vercel)
+<!-- ## Deployment (Render & Vercel)
 
 ### Option A: Single Web Service on Render (Recommended Full-Stack)
 
@@ -178,7 +178,7 @@ Because Vercel hosts static frontends rather than stateful long-lived WebSocket 
 ### Platform Notes
 
 - **WebSockets & In-Memory State:** Render and Railway run a single persistent Node.js process, keeping WebSockets and in-memory rooms alive across the entire game. Serverless platforms such as Vercel and Netlify Functions do not share in-memory room state across invocations, so the Socket.IO backend must run on Render or Railway.
-- **Cold Start:** On Render's free tier, the service spins down after inactivity and may take 30-60 seconds to wake on the first request.
+- **Cold Start:** On Render's free tier, the service spins down after inactivity and may take 30-60 seconds to wake on the first request. -->
 
 ## Known Limitations
 
