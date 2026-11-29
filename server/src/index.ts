@@ -31,8 +31,7 @@ function isOriginAllowed(origin: string | undefined): boolean {
 
   if (
     clean === 'https://skribble-clone-gilt.vercel.app' ||
-    clean === 'https://skribble-clone-lobi.vercel.app' ||
-    clean === 'https://skribble-clone-fqcu.onrender.com' ||
+    clean === 'https://skribble-clone-gs2n.onrender.com' ||
     /^https:\/\/skribble-clone(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(clean)
   ) {
     return true;
@@ -54,10 +53,6 @@ export function createAppServer() {
 
   app.use(cors({ origin: corsOriginHandler, credentials: true }));
   app.use(express.json());
-
-  app.get('/', (_req, res) => {
-    res.send('Skribbl server is running');
-  });
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
@@ -100,22 +95,9 @@ export function createAppServer() {
   return { app, server, io, roomManager };
 }
 
-let sharedInstance: ReturnType<typeof createAppServer> | null = null;
-
-function getSharedInstance() {
-  if (!sharedInstance) {
-    sharedInstance = createAppServer();
-  }
-  return sharedInstance;
-}
-
 if (require.main === module) {
-  const { server } = getSharedInstance();
+  const { server } = createAppServer();
   server.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
   });
-}
-
-export default function handler(req: express.Request, res: express.Response) {
-  return getSharedInstance().server.emit('request', req, res);
 }

@@ -6,9 +6,7 @@ function normalizeServerOrigin(raw: unknown): string {
   if (!trimmed) return '';
   try {
     const parsed = new URL(trimmed);
-    const allowVercelBackend =
-      import.meta.env.VITE_ALLOW_VERCEL_BACKEND === 'true';
-    if (!allowVercelBackend && parsed.hostname.endsWith('.vercel.app')) {
+    if (parsed.hostname.endsWith('.vercel.app')) {
       return '';
     }
     return parsed.origin;
@@ -28,7 +26,7 @@ export function resolveServerUrl(): string | undefined {
       return envUrl;
     }
     if (host === 'skribble-clone-gilt.vercel.app' || host.endsWith('.vercel.app')) {
-      return 'https://skribble-clone-lobi.vercel.app/';
+      return 'https://skribble-clone-gs2n.onrender.com';
     }
     return undefined;
   }
@@ -44,9 +42,6 @@ const options = {
   reconnectionAttempts: Infinity,
   reconnectionDelay: 1000,
   reconnectionDelayMax: 5000,
-  ...(import.meta.env.VITE_WS_ONLY === 'true'
-    ? { transports: ['websocket'] }
-    : {}),
 };
 
 export const socket: Socket = SERVER_URL
