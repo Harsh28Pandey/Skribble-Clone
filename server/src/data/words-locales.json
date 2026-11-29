@@ -1,0 +1,184 @@
+{
+  "es": {
+    "animals": [
+      "gato", "perro", "elefante", "jirafa", "pinguino", "delfin", "canguro", "pulpo",
+      "mariposa", "cocodrilo", "flamenco", "erizo", "camaleon", "leon", "tigre", "oso",
+      "conejo", "mono", "buho", "aguila", "tiburon", "medusa", "cangrejo", "arana",
+      "tortuga", "ballena", "cebra", "camello", "koala", "panda", "rana", "cisne"
+    ],
+    "objects": [
+      "paraguas", "telescopio", "mochila", "teclado", "microfono", "reloj de arena", "brujula",
+      "linterna", "lupa", "maleta", "tijeras", "martillo", "llave", "pincel", "camara",
+      "vela", "espejo", "escalera", "ancla", "globo", "bicicleta", "binoculares", "cubeta",
+      "calculadora", "silla", "sobre", "pluma", "guitarra", "iman", "microscopio", "candado", "almohada"
+    ],
+    "actions": [
+      "nadando", "malabares", "durmiendo", "estornudando", "patinando", "escalando", "bailando",
+      "pintando", "cocinando", "pescando", "caminando", "saltando", "tejiendo", "riendo",
+      "meditando", "leyendo", "corriendo", "navegando", "cantando", "esquiando", "surfeando",
+      "barriendo", "escribiendo", "silbando", "bostezando", "aplaudiendo", "acampando", "llorando",
+      "buceando", "conduciendo", "volando", "abrazando"
+    ],
+    "food": [
+      "pizza", "hamburguesa", "espagueti", "sushi", "cruasan", "pina", "sandia", "aguacate",
+      "panqueques", "dona", "helado", "palomitas", "taco", "burrito", "sandwich", "queso",
+      "brocoli", "zanahoria", "berenjena", "hongo", "fresa", "platano", "cereza", "coco",
+      "uvas", "limon", "naranja", "durazno", "chocolate", "galleta", "ensalada", "pastel"
+    ],
+    "places": [
+      "playa", "montana", "hospital", "biblioteca", "aeropuerto", "faro", "castillo", "piramide",
+      "volcan", "cascada", "desierto", "isla", "bosque", "museo", "acuario", "estadio",
+      "panaderia", "escuela", "campamento", "cine", "cafeteria", "granja", "hotel", "iglu",
+      "selva", "cocina", "laboratorio", "oficina", "palacio", "parque", "restaurante", "zoologico"
+    ],
+    "professions": [
+      "astronauta", "bombero", "medico", "cocinero", "detective", "arquitecto", "piloto",
+      "cientifico", "profesor", "artista", "panadero", "barbero", "carpintero", "payaso",
+      "dentista", "conductor", "electricista", "ingeniero", "granjero", "pescador", "jardinero",
+      "juez", "abogado", "mago", "mecanico", "musico", "enfermero", "pintor", "fotografo",
+      "plomero", "cartero", "escritor"
+    ],
+    "sports": [
+      "baloncesto", "futbol", "tenis", "beisbol", "voleibol", "badminton", "boliche", "boxeo",
+      "tiro con arco", "ciclismo", "esgrima", "golf", "gimnasia", "hockey", "karate", "kayak",
+      "maraton", "polo", "remo", "rugby", "natacion", "patinaje", "esqui", "surf",
+      "ping pong", "taekwondo", "trampolin", "triatlon", "lucha", "yoga", "equitacion", "buceo"
+    ]
+  },
+  "fr": {
+    "animals": [
+      "chat", "chien", "elephant", "girafe", "pingouin", "dauphin", "kangourou", "pieuvre",
+      "papillon", "crocodile", "flamant", "herisson", "cameleon", "lion", "tigre", "ours",
+      "lapin", "singe", "hibou", "aigle", "requin", "meduse", "crabe", "araignee",
+      "tortue", "baleine", "zebre", "chameau", "koala", "panda", "grenouille", "cygne"
+    ],
+    "objects": [
+      "parapluie", "telescope", "sac a dos", "clavier", "microphone", "sablier", "boussole",
+      "lanterne", "loupe", "valise", "ciseaux", "marteau", "cle", "pinceau", "appareil photo",
+      "bougie", "miroir", "echelle", "ancre", "ballon", "velo", "jumelles", "seau",
+      "calculatrice", "chaise", "enveloppe", "plume", "guitare", "aimant", "microscope", "cadenas", "oreiller"
+    ],
+    "actions": [
+      "nager", "jongler", "dormir", "eternuer", "patiner", "grimper", "danser", "peindre",
+      "cuisiner", "pecher", "jardiner", "sauter", "tricoter", "rire", "mediter", "lire",
+      "courir", "naviguer", "chanter", "skier", "surfer", "balayer", "taper", "siffler",
+      "bailler", "applaudir", "camper", "pleurer", "plonger", "conduire", "voler", "embrasser"
+    ],
+    "food": [
+      "pizza", "hamburger", "spaghetti", "sushi", "croissant", "ananas", "pasteque", "avocat",
+      "crepe", "gaufre", "beignet", "glace", "taco", "sandwich", "fromage", "brocoli",
+      "carotte", "aubergine", "champignon", "fraise", "banane", "cerise", "noix de coco",
+      "raisin", "citron", "orange", "peche", "chocolat", "biscuit", "salade", "gateau", "baguette"
+    ],
+    "places": [
+      "plage", "montagne", "hopital", "bibliotheque", "aeroport", "phare", "chateau", "pyramide",
+      "volcan", "cascade", "desert", "ile", "foret", "musee", "aquarium", "stade",
+      "boulangerie", "ecole", "camping", "cinema", "cafe", "ferme", "hotel", "igloo",
+      "jungle", "cuisine", "laboratoire", "bureau", "palais", "parc", "restaurant", "zoo"
+    ],
+    "professions": [
+      "astronaute", "pompier", "medecin", "chef", "detective", "architecte", "pilote",
+      "scientifique", "professeur", "artiste", "boulanger", "coiffeur", "charpentier", "clown",
+      "dentiste", "chauffeur", "electricien", "ingenieur", "fermier", "pecheur", "jardinier",
+      "juge", "avocat", "magicien", "mecanicien", "musicien", "infirmier", "peintre",
+      "photographe", "plombier", "facteur", "ecrivain"
+    ],
+    "sports": [
+      "basketball", "football", "tennis", "baseball", "volleyball", "badminton", "bowling", "boxe",
+      "tir a l arc", "cyclisme", "escrime", "golf", "gymnastique", "hockey", "karate", "kayak",
+      "marathon", "polo", "aviron", "rugby", "natation", "skateboard", "ski", "surf",
+      "ping pong", "taekwondo", "trampoline", "triathlon", "lutte", "yoga", "equitation", "plongee"
+    ]
+  },
+  "de": {
+    "animals": [
+      "katze", "hund", "elefant", "giraffe", "pinguin", "delfin", "kaenguru", "krake",
+      "schmetterling", "krokodil", "flamingo", "igel", "chamaeleon", "loewe", "tiger", "baer",
+      "hase", "affe", "eule", "adler", "hai", "qualle", "krabbe", "spinne",
+      "schildkroete", "wal", "zebra", "kamel", "koala", "panda", "frosch", "schwan"
+    ],
+    "objects": [
+      "regenschirm", "fernrohr", "rucksack", "tastatur", "mikrofon", "sanduhr", "kompass",
+      "laterne", "lupe", "koffer", "schere", "hammer", "schluessel", "pinsel", "kamera",
+      "kerze", "spiegel", "leiter", "anker", "luftballon", "fahrrad", "fernglas", "eimer",
+      "taschenrechner", "stuhl", "briefumschlag", "feder", "gitarre", "magnet", "mikroskop", "schloss", "kissen"
+    ],
+    "actions": [
+      "schwimmen", "jonglieren", "schlafen", "niesen", "skaten", "klettern", "tanzen", "malen",
+      "kochen", "angeln", "wandern", "springen", "stricken", "lachen", "meditieren", "lesen",
+      "laufen", "segeln", "singen", "skifahren", "surfen", "fegen", "tippen", "pfeifen",
+      "gaehnen", "klatschen", "campen", "weinen", "tauchen", "fahren", "fliegen", "umarmen"
+    ],
+    "food": [
+      "pizza", "hamburger", "spaghetti", "sushi", "croissant", "ananas", "wassermelone", "avocado",
+      "pfannkuchen", "waffel", "donut", "eis", "popcorn", "brezel", "taco", "sandwich",
+      "kaese", "brokkoli", "karotte", "pilz", "erdbeere", "banane", "kirsche", "kokosnuss",
+      "trauben", "zitrone", "orange", "schokolade", "keks", "salat", "kuchen", "wurst"
+    ],
+    "places": [
+      "strand", "berg", "krankenhaus", "bibliothek", "flughafen", "leuchtturm", "schloss", "pyramide",
+      "vulkan", "wasserfall", "wueste", "insel", "wald", "museum", "aquarium", "stadion",
+      "baeckerei", "schule", "campingplatz", "kino", "cafe", "bauernhof", "hotel", "iglu",
+      "dschungel", "kueche", "labor", "buero", "palast", "park", "restaurant", "zoo"
+    ],
+    "professions": [
+      "astronaut", "feuerwehrmann", "arzt", "koch", "detektiv", "architekt", "pilot",
+      "wissenschaftler", "lehrer", "kuenstler", "baecker", "friseur", "tischler", "clown",
+      "zahnarzt", "fahrer", "elektriker", "ingenieur", "bauer", "fischer", "gaertner",
+      "richter", "anwalt", "zauberer", "mechaniker", "musiker", "maler", "fotograf",
+      "klempner", "brieftraeger", "programmierer", "autor"
+    ],
+    "sports": [
+      "basketball", "fussball", "tennis", "baseball", "volleyball", "badminton", "bowling", "boxen",
+      "bogenschiessen", "radsport", "fechten", "golf", "turnen", "hockey", "karate", "kajak",
+      "marathon", "polo", "rudern", "rugby", "schwimmen", "skateboard", "skifahren", "surfen",
+      "tischtennis", "taekwondo", "trampolin", "triathlon", "ringen", "yoga", "reiten", "tauchen"
+    ]
+  },
+  "hi": {
+    "animals": [
+      "billi", "kutta", "haathi", "sher", "baagh", "bhalu", "bandar", "khargosh",
+      "ullu", "mor", "titli", "machhli", "kachhua", "saanp", "mendhak", "oont",
+      "ghoda", "gaay", "bakri", "hirn", "lomdi", "chidiya", "tota", "kauwa",
+      "batakh", "hans", "magarmachh", "kekda", "makdi", "madhumakkhi", "jugnu", "chamgadad"
+    ],
+    "objects": [
+      "chhata", "chashma", "kitaab", "kalam", "ghadi", "tala", "chabi", "aaina",
+      "mombatti", "balti", "jhadu", "kainchi", "hathoda", "seedhi", "patang", "gubbara",
+      "cycle", "tasveer", "takia", "kursi", "mez", "chammach", "katori", "matka",
+      "bansi", "tabla", "dholak", "sitara", "lalten", "torch", "lifafa", "thaila"
+    ],
+    "actions": [
+      "tairna", "naachna", "gaana", "sona", "hansna", "rona", "daudna", "koodna",
+      "padhna", "likhna", "pakana", "khelna", "chadhna", "jhulna", "chheenkna", "jamhai",
+      "taali", "seeti", "jhadu lagana", "machhli pakadna", "patang udana", "cycle chalana",
+      "tasveer banana", "paudhe lagana", "nahaana", "bhaagna", "ladna", "muskurana",
+      "sochna", "udna", "chhupna", "gale lagana"
+    ],
+    "food": [
+      "samosa", "jalebi", "biryani", "gulab jamun", "paneer", "roti", "naan", "dosa",
+      "idli", "pakora", "kachori", "laddu", "barfi", "kheer", "lassi", "chai",
+      "aam", "kela", "seb", "angoor", "tarbooz", "nimbu", "nariyal", "pyaaz",
+      "aloo", "tamatar", "gajar", "bhutta", "papad", "achaar", "paratha", "chole"
+    ],
+    "places": [
+      "mandir", "masjid", "mahal", "kila", "pahad", "nadi", "samundar", "jungle",
+      "gaon", "shahar", "bazaar", "mela", "school", "aspataal", "station", "hawai adda",
+      "bagicha", "khet", "ghar", "rasoi", "chhat", "pul", "jharna", "registan",
+      "taapu", "cinema", "hotel", "dukkan", "maidan", "pustakalay", "darwaza", "chauk"
+    ],
+    "professions": [
+      "kisan", "sipahi", "vaidya", "doctor", "shikshak", "kalakar", "halwai", "darzi",
+      "badhai", "lohar", "kumhar", "mali", "machhuara", "jadugar", "gawaiya", "lekhak",
+      "driver", "pilot", "scientist", "engineer", "judge", "vakeel", "police", "dakia",
+      "nai", "dhobi", "pehelwan", "pandit", "chor", "raja", "rani", "mantri"
+    ],
+    "sports": [
+      "cricket", "kabaddi", "kushti", "hockey", "football", "badminton", "chess", "carrom",
+      "ludo", "gilli danda", "kho kho", "patangbazi", "tairaki", "tirandazi", "boxing",
+      "tennis", "basketball", "volleyball", "cycling", "yoga", "marathon", "golf",
+      "table tennis", "skating", "surfing", "weightlifting", "shooting", "polo",
+      "pithu", "kanche", "dour", "kood"
+    ]
+  }
+}

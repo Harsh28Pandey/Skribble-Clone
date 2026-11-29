@@ -1,0 +1,65 @@
+{
+  "animals": [
+    "cat", "dog", "elephant", "giraffe", "penguin", "dolphin", "kangaroo", "octopus",
+    "butterfly", "crocodile", "flamingo", "hedgehog", "chameleon", "peacock", "rhinoceros",
+    "squirrel", "turtle", "whale", "zebra", "lion", "tiger", "bear", "rabbit", "monkey",
+    "owl", "eagle", "shark", "jellyfish", "seahorse", "lobster", "crab", "spider",
+    "ladybug", "dragonfly", "mosquito", "camel", "llama", "platypus", "armadillo",
+    "porcupine", "sloth", "cheetah", "panda", "koala", "bat", "frog", "swan", "ostrich"
+  ],
+  "objects": [
+    "umbrella", "telescope", "backpack", "keyboard", "microphone", "hourglass", "compass",
+    "lantern", "magnifying glass", "suitcase", "scissors", "hammer", "wrench", "paintbrush",
+    "flashlight", "alarm clock", "headphones", "camera", "candle", "mirror", "ladder",
+    "wheelbarrow", "anchor", "balloon", "bicycle", "binoculars", "bookmark", "bucket",
+    "calculator", "calendar", "chair", "chandelier", "clipboard", "envelope", "feather",
+    "fire extinguisher", "fountain pen", "guitar", "keyhole", "magnet", "microscope",
+    "notebook", "padlock", "parachute", "pillow", "sunglasses", "snowman", "stethoscope"
+  ],
+  "actions": [
+    "swimming", "juggling", "sleeping", "sneezing", "skateboarding", "climbing", "dancing",
+    "painting", "cooking", "fishing", "gardening", "hiking", "ice skating", "jumping",
+    "knitting", "laughing", "meditating", "mopping", "reading", "running", "sailing",
+    "singing", "skiing", "snorkeling", "surfing", "sweeping", "typing", "vacuuming",
+    "whistling", "yawning", "applauding", "baking", "balancing", "bowling", "camping",
+    "cheering", "crying", "diving", "dreaming", "driving", "flying", "galloping",
+    "hiding", "hugging", "ironing", "kicking", "leaping", "pushing"
+  ],
+  "food": [
+    "pizza", "hamburger", "spaghetti", "sushi", "croissant", "pineapple", "watermelon",
+    "avocado", "pancakes", "waffle", "donut", "cupcake", "ice cream", "popcorn",
+    "pretzel", "taco", "burrito", "sandwich", "hot dog", "french fries", "cheese",
+    "broccoli", "carrot", "eggplant", "mushroom", "strawberry", "banana", "cherry",
+    "coconut", "grapes", "lemon", "orange", "peach", "peanut", "chocolate", "cookie",
+    "cheesecake", "lasagna", "meatball", "noodles", "omelette", "pickle", "pumpkin",
+    "salad", "steak", "toast", "yogurt", "dumpling"
+  ],
+  "places": [
+    "beach", "mountain", "hospital", "library", "airport", "lighthouse", "castle",
+    "pyramid", "volcano", "waterfall", "desert", "island", "forest", "museum",
+    "aquarium", "stadium", "bakery", "classroom", "campsite", "carnival", "cinema",
+    "coffee shop", "farm", "fire station", "garage", "greenhouse", "harbor", "hotel",
+    "igloo", "jungle", "kitchen", "laboratory", "maze", "observatory", "office",
+    "palace", "park", "playground", "police station", "post office", "restaurant",
+    "subway", "supermarket", "treehouse", "train station", "university", "windmill", "zoo"
+  ],
+  "professions": [
+    "astronaut", "firefighter", "doctor", "chef", "detective", "architect", "pilot",
+    "scientist", "teacher", "artist", "baker", "barber", "blacksmith", "carpenter",
+    "clown", "dentist", "driver", "electrician", "engineer", "farmer", "fisherman",
+    "florist", "gardener", "judge", "lawyer", "librarian", "lifeguard", "magician",
+    "mechanic", "musician", "nurse", "painter", "photographer", "plumber", "police officer",
+    "postman", "programmer", "reporter", "sailor", "singer", "soldier", "surgeon",
+    "tailor", "vet", "waiter", "watchmaker", "wizard", "writer"
+  ],
+  "sports": [
+    "basketball", "soccer", "tennis", "baseball", "volleyball", "badminton", "bowling",
+    "boxing", "archery", "cricket", "cycling", "fencing", "football", "golf",
+    "gymnastics", "handball", "hockey", "karate", "kayaking", "lacrosse", "marathon",
+    "polo", "rowing", "rugby", "running", "sailing", "skateboarding", "skiing",
+    "snooker", "snowboarding", "softball", "squash", "surfing", "swimming",
+    "table tennis", "taekwondo", "trampoline", "triathlon", "water polo", "weightlifting",
+    "windsurfing", "wrestling", "yoga", "dodgeball", "horseback riding", "ice hockey",
+    "pole vault", "scuba diving"
+  ]
+}
