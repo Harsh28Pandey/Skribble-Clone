@@ -31,7 +31,7 @@ function isOriginAllowed(origin: string | undefined): boolean {
 
   if (
     clean === 'https://skribble-clone-gilt.vercel.app' ||
-    clean === 'https://skribble-clone-fqcu.onrender.com' ||
+    clean === 'https://skribble-clone-lobi.vercel.app' ||
     /^https:\/\/skribble-clone(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(clean)
   ) {
     return true;
