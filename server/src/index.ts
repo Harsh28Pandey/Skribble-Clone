@@ -78,13 +78,22 @@ export function createAppServer() {
   return { app, server, io, roomManager };
 }
 
-const instance = createAppServer();
+let sharedInstance: ReturnType<typeof createAppServer> | null = null;
+
+function getSharedInstance() {
+  if (!sharedInstance) {
+    sharedInstance = createAppServer();
+  }
+  return sharedInstance;
+}
 
 if (require.main === module) {
-  const { server } = createAppServer();
+  const { server } = getSharedInstance();
   server.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
   });
 }
 
-export default instance.app;
+export default function handler(req: express.Request, res: express.Response) {
+  return getSharedInstance().app(req, res);
+}
