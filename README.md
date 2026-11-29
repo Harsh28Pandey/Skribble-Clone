@@ -2,7 +2,7 @@
 
 A complete, real-time multiplayer drawing and guessing game built with React, TypeScript, HTML5 Canvas, Node.js, Express, and Socket.IO.
 
-**Live URL:** https://skribble-clone-gilt.vercel.app/  
+**Live URL:** https://skribble-clone-web.vercel.app/
 **Backend API / Socket URL:** https://skribble-clone-gs2n.onrender.com
 
 ## Overview
