@@ -1,2 +1,5 @@
-const mod = require('../dist/index');
-module.exports = mod.default;
+const { createAppServer } = require('../dist/index');
+
+const { server } = createAppServer();
+
+module.exports = server;

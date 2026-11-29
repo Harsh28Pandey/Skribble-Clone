@@ -32,6 +32,7 @@ function isOriginAllowed(origin: string | undefined): boolean {
   if (
     clean === 'https://skribble-clone-gilt.vercel.app' ||
     clean === 'https://skribble-clone-lobi.vercel.app' ||
+    clean === 'https://skribble-clone-fqcu.onrender.com' ||
     /^https:\/\/skribble-clone(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(clean)
   ) {
     return true;
@@ -116,5 +117,5 @@ if (require.main === module) {
 }
 
 export default function handler(req: express.Request, res: express.Response) {
-  return getSharedInstance().app(req, res);
+  return getSharedInstance().server.emit('request', req, res);
 }
