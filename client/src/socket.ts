@@ -1,15 +1,47 @@
 import { io, Socket } from 'socket.io-client';
 
-const rawUrl =
-  typeof import.meta.env.VITE_SERVER_URL === 'string'
-    ? import.meta.env.VITE_SERVER_URL.trim().replace(/\/+$/, '')
-    : '';
+function normalizeServerOrigin(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname === 'skribble-clone-miao.vercel.app') {
+      return '';
+    }
+    return parsed.origin;
+  } catch {
+    return trimmed.replace(/\/+$/, '');
+  }
+}
 
-const SERVER_URL =
-  rawUrl || (import.meta.env.DEV ? 'http://localhost:3001' : undefined);
+export function resolveServerUrl(): string | undefined {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return import.meta.env.DEV ? 'http://localhost:3001' : undefined;
+    }
+    const envUrl = normalizeServerOrigin(import.meta.env.VITE_SERVER_URL);
+    if (envUrl) {
+      return envUrl;
+    }
+    if (host === 'skribble-clone-gilt.vercel.app' || host.endsWith('.vercel.app')) {
+      return 'https://skribble-clone-fqcu.onrender.com';
+    }
+    return undefined;
+  }
+  return normalizeServerOrigin(import.meta.env.VITE_SERVER_URL) || undefined;
+}
+
+export const SERVER_URL = resolveServerUrl();
 
 const options = {
   autoConnect: true,
+  timeout: 45000,
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000,
+  reconnectionDelayMax: 5000,
   ...(import.meta.env.VITE_WS_ONLY === 'true'
     ? { transports: ['websocket'] }
     : {}),

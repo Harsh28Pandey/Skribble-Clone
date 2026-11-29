@@ -11,44 +11,65 @@ import { HintService } from './services/HintService';
 import { ScoreService } from './services/ScoreService';
 import { WordService } from './services/WordService';
 
-function resolveAllowedOrigins(): string[] | boolean {
+function isOriginAllowed(origin: string | undefined): boolean {
+  if (!origin) return true;
+  const clean = origin.trim().replace(/\/+$/, '');
   const raw = process.env.CLIENT_ORIGIN;
+
   if (raw && raw.trim().length > 0) {
     if (raw.trim() === '*') return true;
-    return raw
+    const configured = raw
       .split(',')
-      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .map((item) => item.trim().replace(/\/+$/, ''))
       .filter(Boolean);
+    if (configured.includes(clean)) return true;
   }
-  if (process.env.NODE_ENV === 'production') {
-    return false;
+
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean)) {
+    return true;
   }
-  return ['http://localhost:5173'];
+
+  if (
+    clean === 'https://skribble-clone-gilt.vercel.app' ||
+    clean === 'https://skribble-clone-fqcu.onrender.com' ||
+    /^https:\/\/skribble-clone(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(clean)
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
 export function createAppServer() {
   const app = express();
   const server = http.createServer(app);
-  const allowedOrigins = resolveAllowedOrigins();
 
-  if (allowedOrigins !== false) {
-    app.use(cors({ origin: allowedOrigins, credentials: true }));
-  }
+  const corsOriginHandler = (
+    origin: string | undefined,
+    callback: (err: Error | null, allow?: boolean) => void
+  ) => {
+    callback(null, isOriginAllowed(origin));
+  };
+
+  app.use(cors({ origin: corsOriginHandler, credentials: true }));
   app.use(express.json());
+
+  app.get('/', (_req, res) => {
+    res.send('Skribbl server is running');
+  });
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
 
   const io = new Server(server, {
-    cors:
-      allowedOrigins === false
-        ? undefined
-        : {
-            origin: allowedOrigins,
-            methods: ['GET', 'POST'],
-            credentials: true,
-          },
+    cors: {
+      origin: corsOriginHandler,
+      methods: ['GET', 'POST'],
+      credentials: true,
+    },
+    pingInterval: 25000,
+    pingTimeout: 30000,
   });
 
   const roomManager = new RoomManager(io);

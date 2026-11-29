@@ -24,7 +24,8 @@ function ToastContainer() {
 }
 
 function AppContent() {
-  const { roomId, phase, connected, reconnecting } = useGame();
+  const { roomId, phase, connected, reconnecting, wakingBackend, connectionError } =
+    useGame();
 
   return (
     <div className="app-shell">
@@ -32,7 +33,13 @@ function AppContent() {
         <div className="connection-banner">Reconnecting to server…</div>
       )}
       {!connected && !reconnecting && (
-        <div className="connection-banner">Connecting to server…</div>
+        <div className="connection-banner">
+          {wakingBackend
+            ? 'Waking up backend server… this can take up to 30s on free hosting'
+            : connectionError
+            ? `Connecting to server… (${connectionError})`
+            : 'Connecting to server…'}
+        </div>
       )}
       <ToastContainer />
 

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { socket } from '../socket';
+import { SERVER_URL, socket } from '../socket';
 import {
   AvatarConfig,
   ChatMessagePayload,
@@ -71,6 +71,8 @@ const DEFAULT_SETTINGS: RoomSettings = {
 interface GameContextValue {
   connected: boolean;
   reconnecting: boolean;
+  wakingBackend: boolean;
+  connectionError: string | null;
   playerId: string | null;
   playerName: string;
   avatar: AvatarConfig;
@@ -135,6 +137,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const initialProfile = useRef(loadProfile());
   const [connected, setConnected] = useState<boolean>(socket.connected);
   const [hasConnectedOnce, setHasConnectedOnce] = useState<boolean>(socket.connected);
+  const [wakingBackend, setWakingBackend] = useState<boolean>(false);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
   const [playerId, setPlayerId] = useState<string | null>(socket.id ?? null);
   const [playerName, setPlayerName] = useState<string>(initialProfile.current.name);
   const [avatar, setAvatar] = useState<AvatarConfig>(initialProfile.current.avatar);
@@ -309,6 +313,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
             resetRoomState(false);
           } else if (res?.error === 'Session expired.') {
             clearRoomToken(code);
+            if (roomIdRef.current) {
+              resetRoomState(false);
+              addToast('Session expired. Please rejoin the room.', 'info');
+            }
             setInviteRoomCode(code);
           }
         }
@@ -321,6 +329,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const onConnect = () => {
       setConnected(true);
       setHasConnectedOnce(true);
+      setWakingBackend(false);
+      setConnectionError(null);
       setPlayerId(socket.id ?? null);
 
       const activeRoom = roomIdRef.current || parseRoomCodeFromPath();
@@ -331,6 +341,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
     const onDisconnect = () => {
       setConnected(false);
+    };
+
+    const onConnectError = (err: Error) => {
+      setConnected(false);
+      setConnectionError(err?.message || 'Unable to reach server');
     };
 
     const onGameState = (state: GameStatePayload) => {
@@ -490,6 +505,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
     socket.on('connect', onConnect);
     socket.on('disconnect', onDisconnect);
+    socket.on('connect_error', onConnectError);
     socket.on('game_state', onGameState);
     socket.on('player_joined', onPlayerJoined);
     socket.on('player_left', onPlayerLeft);
@@ -525,9 +541,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
     };
     window.addEventListener('popstate', onPopState);
 
+    const healthBase = SERVER_URL || '';
+    if (!socket.connected) {
+      void fetch(`${healthBase}/health`).catch(() => {});
+    }
+    const wakeTimer = window.setTimeout(() => {
+      if (!socket.connected) {
+        setWakingBackend(true);
+        void fetch(`${healthBase}/health`).catch(() => {});
+      }
+    }, 3500);
+
     return () => {
+      window.clearTimeout(wakeTimer);
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
+      socket.off('connect_error', onConnectError);
       socket.off('game_state', onGameState);
       socket.off('player_joined', onPlayerJoined);
       socket.off('player_left', onPlayerLeft);
@@ -568,7 +597,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setPlayerName(hostName);
         setAvatar(chosenAvatar);
 
-        socket.emit(
+        socket.timeout(10000).emit(
           'create_room',
           {
             hostName,
@@ -576,14 +605,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
             avatar: chosenAvatar,
             clientFingerprint: getTabFingerprint(),
           },
-          (res: {
-            ok?: boolean;
-            roomId?: string;
-            playerId?: string;
-            playerToken?: string;
-            gameState?: GameStatePayload;
-            error?: string;
-          }) => {
+          (
+            err: Error | null,
+            res: {
+              ok?: boolean;
+              roomId?: string;
+              playerId?: string;
+              playerToken?: string;
+              gameState?: GameStatePayload;
+              error?: string;
+            }
+          ) => {
+            if (err) {
+              addToast('Server timed out. Please try again.', 'error');
+              resolve(false);
+              return;
+            }
             if (res?.roomId && res.gameState) {
               if (res.playerId) setPlayerId(res.playerId);
               if (res.playerToken) saveRoomToken(res.roomId, res.playerToken);
@@ -615,7 +652,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setPlayerName(name);
         setAvatar(chosenAvatar);
 
-        socket.emit(
+        socket.timeout(10000).emit(
           'join_room',
           {
             roomId: cleanCode,
@@ -624,14 +661,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
             spectator,
             clientFingerprint: getTabFingerprint(),
           },
-          (res: {
-            ok: boolean;
-            error?: string;
-            roomId?: string;
-            playerId?: string;
-            playerToken?: string;
-            gameState?: GameStatePayload;
-          }) => {
+          (
+            err: Error | null,
+            res: {
+              ok: boolean;
+              error?: string;
+              roomId?: string;
+              playerId?: string;
+              playerToken?: string;
+              gameState?: GameStatePayload;
+            }
+          ) => {
+            if (err) {
+              addToast('Server timed out. Please try again.', 'error');
+              resolve(false);
+              return;
+            }
             if (res?.ok && res.gameState) {
               if (res.playerId) setPlayerId(res.playerId);
               if (res.playerToken) saveRoomToken(res.gameState.roomId, res.playerToken);
@@ -704,9 +749,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const listPublicRooms = useCallback((): Promise<PublicRoomInfo[]> => {
     return new Promise((resolve) => {
-      socket.emit('list_public_rooms', (rooms: PublicRoomInfo[]) => {
-        resolve(Array.isArray(rooms) ? rooms : []);
-      });
+      socket.timeout(8000).emit(
+        'list_public_rooms',
+        (err: Error | null, rooms: PublicRoomInfo[]) => {
+          if (err) {
+            resolve([]);
+            return;
+          }
+          resolve(Array.isArray(rooms) ? rooms : []);
+        }
+      );
     });
   }, []);
 
@@ -735,6 +787,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       value={{
         connected,
         reconnecting: hasConnectedOnce && !connected,
+        wakingBackend,
+        connectionError,
         playerId,
         playerName,
         avatar,
