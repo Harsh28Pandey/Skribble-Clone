@@ -42,7 +42,8 @@ export function Home() {
   const [joinCode, setJoinCode] = useState(inviteRoomCode || '');
   const [joinAsSpectator, setJoinAsSpectator] = useState(false);
   const [showCreateSettings, setShowCreateSettings] = useState(false);
-  const [createSettings, setCreateSettings] = useState<RoomSettings>(INITIAL_SETTINGS);
+  const [createSettings, setCreateSettings] =
+    useState<RoomSettings>(INITIAL_SETTINGS);
   const [publicRooms, setPublicRooms] = useState<PublicRoomInfo[]>([]);
   const [loadingRooms, setLoadingRooms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -80,7 +81,11 @@ export function Home() {
     const validName = ensureValidName();
     if (!validName || submitting) return;
     setSubmitting(true);
-    await createRoom(validName, { ...createSettings, isPrivate: true }, selectedAvatar);
+    await createRoom(
+      validName,
+      { ...createSettings, isPrivate: true },
+      selectedAvatar,
+    );
     setSubmitting(false);
   };
 
@@ -93,12 +98,17 @@ export function Home() {
     setPublicRooms(rooms);
     const openRoom = rooms.find((r) => r.players < r.maxPlayers);
     if (openRoom) {
-      await joinRoom(openRoom.roomId, validName, selectedAvatar, joinAsSpectator);
+      await joinRoom(
+        openRoom.roomId,
+        validName,
+        selectedAvatar,
+        joinAsSpectator,
+      );
     } else {
       await createRoom(
         validName,
         { ...createSettings, isPrivate: false },
-        selectedAvatar
+        selectedAvatar,
       );
     }
     setSubmitting(false);
@@ -125,22 +135,22 @@ export function Home() {
 
   return (
     <div className="home-page">
-      <div className="home-hero">
-        <div className="brand-logo">
-          <span className="brand-icon">🎨</span>
-          <div>
-            <h1>Skribbl Clone</h1>
-            <p>Draw fast. Guess faster. Play live with friends.</p>
-          </div>
-        </div>
-      </div>
-
       <div className="home-grid">
         <section className="card home-main-card">
+          <div className="home-hero">
+            <div className="hero">
+              <b>👑</b>
+              <h1>
+                Skribble <span>Clone</span>
+              </h1>
+              <p>A Multiplayer Drawing &amp; Guessing Game</p>
+            </div>
+          </div>
+
           {inviteRoomCode && (
             <div className="invite-banner">
-              You were invited to room <strong>{inviteRoomCode}</strong>. Enter your
-              name below to jump right in!
+              You were invited to room <strong>{inviteRoomCode}</strong>. Enter
+              your name below to jump right in!
             </div>
           )}
 
@@ -157,7 +167,7 @@ export function Home() {
                 className="btn btn-ghost btn-sm"
                 onClick={cycleRandomAvatar}
               >
-                🎲 Randomize
+                🔀 Randomize
               </button>
             </div>
 
@@ -169,7 +179,7 @@ export function Home() {
                 id="player-name-input"
                 type="text"
                 maxLength={20}
-                placeholder="Enter your name..."
+                placeholder="Enter your nickname"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="text-input"
@@ -197,78 +207,82 @@ export function Home() {
             </div>
           </div>
 
-          <div className="home-cta-group">
-            <button
-              type="button"
-              className="btn btn-success btn-lg"
-              disabled={!connected || submitting}
-              onClick={handlePlayPublic}
-            >
-              🌐 Play Public
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary btn-lg"
-              disabled={!connected || submitting}
-              onClick={handleCreatePrivate}
-            >
-              🔒 Create Private Room
-            </button>
-          </div>
+          <div className="home-bottom">
+            <div className="home-actions">
+              <div className="home-cta-group">
+                <button
+                  type="button"
+                  className="btn btn-success btn-lg"
+                  disabled={!connected || submitting}
+                  onClick={handlePlayPublic}
+                >
+                  ▶ Play Now
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-lg"
+                  disabled={!connected || submitting}
+                  onClick={handleCreatePrivate}
+                >
+                  🔗 Create Private Room
+                </button>
+              </div>
 
-          <div className="custom-create-toggle">
-            <button
-              type="button"
-              className="link-btn"
-              onClick={() => setShowCreateSettings((s) => !s)}
-            >
-              {showCreateSettings
-                ? '▲ Hide Custom Room Settings'
-                : '⚙️ Customize Room Settings Before Creating'}
-            </button>
-          </div>
-
-          {showCreateSettings && (
-            <div className="home-settings-box">
-              <SettingsForm
-                settings={createSettings}
-                onChange={setCreateSettings}
-              />
-            </div>
-          )}
-
-          <form className="join-code-form" onSubmit={handleJoinWithCode}>
-            <label htmlFor="room-code-input" className="field-label">
-              Join with Room Code
-            </label>
-            <div className="join-input-row">
-              <input
-                id="room-code-input"
-                type="text"
-                maxLength={8}
-                placeholder="e.g. ABC234"
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                className="text-input code-input"
-              />
-              <button
-                type="submit"
-                className="btn btn-warning"
-                disabled={!connected || submitting}
-              >
-                Join Room
-              </button>
+              <div className="custom-create-toggle">
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() => setShowCreateSettings((s) => !s)}
+                >
+                  {showCreateSettings
+                    ? '▲ Hide Custom Room Settings'
+                    : '⚙️ Customize Room Settings Before Creating'}
+                </button>
+              </div>
             </div>
 
-            <label className="spectator-checkbox">
-              <input
-                type="checkbox"
-                checked={joinAsSpectator}
-                onChange={(e) => setJoinAsSpectator(e.target.checked)}
-              />
-              <span>Join as Spectator (watch & chat without drawing)</span>
-            </label>
-          </form>
+            {showCreateSettings && (
+              <div className="home-settings-box">
+                <SettingsForm
+                  settings={createSettings}
+                  onChange={setCreateSettings}
+                />
+              </div>
+            )}
+
+            <form className="join-code-form" onSubmit={handleJoinWithCode}>
+              <label htmlFor="room-code-input" className="field-label">
+                Join with Room Code
+              </label>
+              <div className="join-input-row">
+                <input
+                  id="room-code-input"
+                  type="text"
+                  maxLength={8}
+                  placeholder="e.g. ABC234"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                  className="text-input code-input"
+                />
+                <button
+                  type="submit"
+                  className="btn btn-warning"
+                  disabled={!connected || submitting}
+                >
+                  Join Room
+                </button>
+              </div>
+
+              <label className="spectator-checkbox">
+                <input
+                  type="checkbox"
+                  checked={joinAsSpectator}
+                  onChange={(e) => setJoinAsSpectator(e.target.checked)}
+                />
+                <span>Join as Spectator (watch & chat without drawing)</span>
+              </label>
+            </form>
+          </div>
         </section>
 
         <section className="card public-rooms-card">
@@ -286,9 +300,10 @@ export function Home() {
 
           {publicRooms.length === 0 ? (
             <div className="empty-rooms">
+              <span className="empty-icon">👥</span>
               <p>No active public rooms right now.</p>
               <p className="muted">
-                Click <strong>Play Public</strong> to start a new public lobby!
+                Click <strong>Play Now</strong> to start a new public lobby!
               </p>
             </div>
           ) : (
@@ -324,7 +339,7 @@ export function Home() {
                           room.roomId,
                           validName,
                           selectedAvatar,
-                          joinAsSpectator
+                          joinAsSpectator,
                         );
                         setSubmitting(false);
                       }}

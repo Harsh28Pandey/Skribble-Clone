@@ -56,8 +56,7 @@ export function Game() {
   const isDrawer = Boolean(playerId && drawerId === playerId);
   const hasGuessed = Boolean(me?.hasGuessed);
   const isSpectator = Boolean(me?.isSpectator);
-  const drawerName =
-    players.find((p) => p.id === drawerId)?.name || 'Someone';
+  const drawerName = players.find((p) => p.id === drawerId)?.name || 'Someone';
 
   const handleUndo = useCallback(() => {
     if (!isDrawer || phase !== 'drawing') return;
@@ -194,6 +193,9 @@ export function Game() {
 
       <main className="game-layout">
         <aside className="card game-players-panel">
+          <h3>
+            Players ({players.length}/{settings.maxPlayers})
+          </h3>
           <PlayerList
             players={players}
             currentPlayerId={playerId}
@@ -242,6 +244,7 @@ export function Game() {
         </section>
 
         <aside className="card game-chat-panel">
+          <h3>Lobby Chat</h3>
           <ChatBox
             messages={messages}
             disabled={false}

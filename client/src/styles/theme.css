@@ -1,0 +1,1036 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+
+:root {
+    --ink: #0b1650;
+    --primary: #0a66f0;
+    --success: #12a312;
+    --text-main: #0b1650;
+    --border-soft: #b9c9ee;
+    --shadow-card: 0 4px 0 rgba(10, 60, 160, .12);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: 'Baloo 2', 'Comic Sans MS', cursive
+}
+
+body {
+    color: var(--ink);
+    background: linear-gradient(#dfe6f5 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, #dfe6f5 1px, transparent 1px) 0 0/22px 22px, #fdfeff;
+    background-attachment: fixed;
+    min-height: 100vh
+}
+
+.app-shell {
+    background: transparent;
+    min-height: 100vh;
+    padding: 74px 12px 90px;
+    position: relative;
+    z-index: 1
+}
+
+.card,
+.modal-card {
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    color: var(--ink)
+}
+
+.card h2,
+.card h3 {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 16px;
+    border-radius: 14px 6px 16px 5px;
+    transform: rotate(-2deg)
+}
+
+.btn {
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font-weight: 800
+}
+
+.btn-ghost {
+    background: #e8f0ff;
+    color: var(--ink)
+}
+
+.text-input,
+.chat-input,
+select,
+textarea {
+    border: 2px solid #7f97d4;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink)
+}
+
+.home-page {
+    max-width: 620px;
+    margin: 0 auto
+}
+
+.home-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+
+.home-main-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none
+}
+
+.hero {
+    text-align: center;
+    margin: 8px 0 14px
+}
+
+.hero b {
+    display: block;
+    font-size: 42px;
+    line-height: 1
+}
+
+.hero h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 26px;
+    font-size: clamp(40px, 9vw, 70px);
+    color: #fff;
+    -webkit-text-stroke: 7px var(--ink);
+    paint-order: stroke fill;
+    background: var(--primary);
+    border-radius: 60% 12% 55% 15%/25% 60% 20% 55%;
+    transform: rotate(-2deg)
+}
+
+.hero h1 span {
+    color: #ffd60a
+}
+
+.hero p {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 10px 0 0
+}
+
+.home-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px
+}
+
+.home-cta-group .btn {
+    width: min(100%, 420px)
+}
+
+.home-cta-group .btn+.btn {
+    background: #e8f0ff;
+    color: var(--ink)
+}
+
+.home-cta-group .btn+.btn::before {
+    content: 'or';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+.home-cta-group .btn+.btn {
+    position: relative;
+    margin-top: 26px
+}
+
+.doodle-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(12px, 3vw, 40px);
+    background: rgba(253, 254, 255, .94);
+    z-index: 40
+}
+
+.doodle-logo {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    border-bottom: 4px solid #ffd60a;
+    line-height: 1.1
+}
+
+.doodle-logo span {
+    color: var(--primary)
+}
+
+.doodle-nav button {
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 6px 10px
+}
+
+.doodle-nav .menu-btn {
+    display: none
+}
+
+.doodle-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0b165099;
+    display: grid;
+    place-items: center;
+    padding: 16px
+}
+
+.doodle-modal>div {
+    background: #fff;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow: auto;
+    padding: 20px 24px
+}
+
+.doodle-kid {
+    position: fixed;
+    bottom: 44px;
+    width: min(12vw, 150px);
+    z-index: 0;
+    pointer-events: none
+}
+
+.doodle-wave {
+    position: fixed;
+    inset: auto 0 0;
+    height: 70px;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none
+}
+
+@media(max-width:900px) {
+    .doodle-kid {
+        width: 74px;
+        bottom: 30px;
+        opacity: .9
+    }
+
+    .app-shell {
+        padding-bottom: 150px
+    }
+}
+
+@media(max-width:640px) {
+    .doodle-nav .menu-btn {
+        display: block;
+        border: 2px solid var(--primary);
+        border-radius: 10px;
+        background: #e8f0ff
+    }
+
+    .doodle-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background: #fff;
+        border: 2px solid var(--border-soft);
+        border-radius: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6px
+    }
+
+    .doodle-links.open {
+        display: flex
+    }
+}
+
+.doodle-logo i {
+    font-style: normal;
+    margin-right: 10px
+}
+
+.doodle-logo b::after {
+    content: ' ⚡';
+    color: #ffd60a;
+    font-size: .7em
+}
+
+.nav-icon {
+    width: 1.8em;
+    height: 1.5em;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.doodle-star {
+    display: none
+}
+
+.empty-icon {
+    font-size: 52px
+}
+
+@media (min-width:901px) {
+
+    html,
+    body {
+        overflow: hidden;
+        min-height: 0;
+        height: 100%
+    }
+
+    .app-shell {
+        zoom: var(--z, 1);
+        width: calc(100vw / var(--z, 1));
+        height: calc(100dvh / var(--z, 1));
+        min-height: 0;
+        max-width: none;
+        margin: 0;
+        padding: 92px 0 76px;
+        box-sizing: border-box;
+        overflow: hidden
+    }
+
+    .app-shell .card {
+        margin: 0;
+        background: #fff;
+        border: 3px solid #0a3cc2;
+        box-sizing: border-box;
+        min-height: 0
+    }
+
+    .app-shell h2,
+    .app-shell .card h3 {
+        margin: 0;
+        font-size: 25px;
+        line-height: 1.5;
+        align-self: flex-start
+    }
+
+    .app-shell .btn {
+        font-size: 18px
+    }
+
+    .app-shell .btn-primary {
+        background: #0a66f0;
+        color: #fff
+    }
+
+    .app-shell .btn-success {
+        background: #16b316;
+        color: #fff
+    }
+
+    .app-shell .btn-warning {
+        background: #ffd60a;
+        color: var(--ink)
+    }
+
+    .app-shell .btn-danger-outline {
+        background: #fff1f1;
+        color: #b00;
+        border-color: #b00
+    }
+
+    .doodle-nav {
+        height: 72px;
+        padding: 0 36px 0 48px;
+        background: none
+    }
+
+    .doodle-logo {
+        font-size: 42px
+    }
+
+    .doodle-nav .doodle-links {
+        display: flex;
+        gap: 20px
+    }
+
+    .doodle-nav .doodle-links button {
+        font-size: 29px
+    }
+
+    .doodle-kid {
+        width: 170px;
+        bottom: 56px
+    }
+
+    .doodle-wave {
+        height: 80px
+    }
+
+    .doodle-star {
+        display: block;
+        position: fixed;
+        color: #ffd60a;
+        -webkit-text-stroke: 3px var(--ink);
+        font-size: 56px;
+        top: 160px
+    }
+
+    .doodle-star.left {
+        left: 160px
+    }
+
+    .doodle-star.right {
+        right: 140px
+    }
+
+    /* Home */
+    .app-shell .home-page {
+        width: 1442px;
+        max-width: none;
+        height: 100%;
+        margin: 0 auto;
+        display: block
+    }
+
+    .app-shell .home-grid {
+        display: grid;
+        grid-template-columns: 982px 445px;
+        grid-template-rows: minmax(0, 1fr);
+        gap: 15px;
+        height: 100%
+    }
+
+    .app-shell .home-main-card {
+        position: relative;
+        display: block;
+        padding: 0 58px;
+        overflow: visible
+    }
+
+    .hero {
+        margin: -22px 0 4px;
+        text-align: center
+    }
+
+    .hero b {
+        font-size: 40px
+    }
+
+    .hero h1 {
+        font-size: 62px;
+        line-height: 1.25;
+        padding: 0 40px
+    }
+
+    .hero p {
+        font-size: 26px;
+        margin: 4px 0
+    }
+
+    .invite-banner {
+        position: absolute;
+        top: 4px;
+        left: 8px;
+        max-width: 230px;
+        font-size: 14px
+    }
+
+    .app-shell .profile-builder {
+        display: flex;
+        align-items: flex-start;
+        gap: 34px;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0
+    }
+
+    .avatar-preview-wrap {
+        width: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px
+    }
+
+    .app-shell .avatar-preview {
+        width: 130px;
+        height: 130px;
+        border-radius: 22px;
+        font-size: 80px;
+        border: 6px solid #cfe0ff
+    }
+
+    .app-shell .field-label {
+        font-size: 19px;
+        font-weight: 800;
+        color: #0a66f0;
+        text-transform: uppercase
+    }
+
+    .name-and-avatars {
+        width: 480px;
+        flex: none
+    }
+
+    .app-shell .name-and-avatars .text-input {
+        width: 420px;
+        height: 58px;
+        font-size: 23px
+    }
+
+    .app-shell .avatar-palette {
+        width: 480px;
+        gap: 9px 15px;
+        margin-top: 16px
+    }
+
+    .app-shell .avatar-chip {
+        width: 54px;
+        height: 52px;
+        font-size: 32px;
+        border-radius: 10px
+    }
+
+    .home-bottom {
+        display: flex;
+        gap: 14px;
+        align-items: flex-end;
+        margin-top: 10px
+    }
+
+    .home-actions {
+        width: 532px
+    }
+
+    .app-shell .home-cta-group {
+        gap: 0
+    }
+
+    .app-shell .home-cta-group .btn {
+        width: 100%;
+        height: 68px;
+        margin: 0;
+        font-size: 30px
+    }
+
+    .app-shell .home-cta-group .btn+.btn {
+        margin-top: 52px;
+        font-size: 25px;
+        background: #e3efff;
+        color: var(--ink)
+    }
+
+    .app-shell .home-cta-group .btn+.btn::before {
+        top: -46px;
+        font-size: 27px;
+        width: 420px;
+        background: linear-gradient(#5b9bff, #5b9bff) left/180px 3px no-repeat, linear-gradient(#5b9bff, #5b9bff) right/180px 3px no-repeat
+    }
+
+    .custom-create-toggle {
+        text-align: center;
+        margin-top: 8px
+    }
+
+    .app-shell .link-btn {
+        font-size: 20px;
+        font-weight: 800;
+        color: #0a66f0
+    }
+
+    .app-shell .join-code-form {
+        width: 366px;
+        margin: 0;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 3px solid #cfe0ff;
+        border-radius: 16px
+    }
+
+    .join-input-row {
+        display: flex;
+        gap: 10px
+    }
+
+    .app-shell .join-input-row .text-input {
+        flex: 1;
+        min-width: 0;
+        height: 70px;
+        font-size: 22px
+    }
+
+    .app-shell .join-input-row .btn {
+        width: 96px;
+        border-radius: 14px;
+        white-space: normal;
+        line-height: 1.2
+    }
+
+    .spectator-checkbox {
+        font-size: 14px;
+        white-space: nowrap;
+        margin-top: 12px
+    }
+
+    .app-shell .home-settings-box {
+        position: absolute;
+        z-index: 5;
+        inset: 8px 8px 52px;
+        overflow: auto;
+        background: #fff;
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        padding: 14px 24px;
+        margin: 0
+    }
+
+    .home-settings-box .settings-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 32px;
+        align-content: start
+    }
+
+    .app-shell .public-rooms-card {
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+        overflow: auto
+    }
+
+    .public-rooms-card .card-header-row {
+        align-items: flex-start
+    }
+
+    .app-shell .public-rooms-card h2 {
+        width: 170px;
+        line-height: 1.3;
+        font-size: 32px;
+        padding: 8px 20px
+    }
+
+    .app-shell .empty-rooms {
+        margin-top: 16px;
+        padding: 24px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 800;
+        border: 2px dashed #9fb8e8;
+        border-radius: 18px
+    }
+
+    /* Shared panels */
+    .app-shell .lobby-page,
+    .app-shell .game-page {
+        max-width: none;
+        height: 100%;
+        margin: 0 auto;
+        gap: 14px;
+        display: flex;
+        flex-direction: column
+    }
+
+    .app-shell .player-list {
+        overflow: auto;
+        margin-top: 12px;
+        flex: 1;
+        min-height: 0
+    }
+
+    .app-shell .chat-box {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+        margin-top: 10px
+    }
+
+    .app-shell .chat-msg {
+        font-size: 18px;
+        font-weight: 700;
+        background: #e3efff;
+        border-radius: 12px;
+        padding: 10px 14px
+    }
+
+    .app-shell .chat-input {
+        min-width: 0;
+        height: 50px;
+        font-size: 17px
+    }
+
+    .app-shell .player-card {
+        padding: 12px;
+        border: 2px solid #b5ccf5
+    }
+
+    .app-shell .player-card.is-drawer {
+        border-color: #ffd60a;
+        background: #fff8da
+    }
+
+    .app-shell .player-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 36px;
+        border-radius: 14px;
+        flex: none
+    }
+
+    .app-shell .player-name {
+        font-size: 20px;
+        font-weight: 800
+    }
+
+    /* Lobby */
+    .app-shell:has(.lobby-page) {
+        padding: 73px 0 64px
+    }
+
+    .app-shell .lobby-page {
+        width: 1490px
+    }
+
+    .app-shell .lobby-topbar {
+        height: 82px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px
+    }
+
+    .lobby-title-group {
+        display: flex;
+        align-items: center;
+        gap: 18px
+    }
+
+    .brand-icon-sm {
+        font-size: 46px
+    }
+
+    .app-shell .lobby-title-group h2 {
+        display: inline-block;
+        font-size: 24px;
+        padding: 0 20px;
+        background: #0a66f0;
+        color: #fff;
+        border-radius: 14px 6px 16px 5px
+    }
+
+    .room-code-display {
+        font-size: 19px;
+        font-weight: 800
+    }
+
+    .pill-visibility {
+        margin-left: 24px
+    }
+
+    .lobby-top-actions {
+        display: flex;
+        gap: 16px
+    }
+
+    .app-shell .lobby-top-actions .btn {
+        height: 56px;
+        padding: 0 24px;
+        border-radius: 14px
+    }
+
+    .app-shell .lobby-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 487px 505px minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 17px
+    }
+
+    .app-shell .lobby-grid>.card {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 20px;
+        overflow: auto;
+        grid-column: auto
+    }
+
+    .lobby-bottom-controls .btn {
+        width: 100%;
+        height: 58px;
+        font-size: 24px
+    }
+
+    .start-hint {
+        text-align: center;
+        margin: 6px 0 0
+    }
+
+    .lobby-settings-card .settings-form {
+        gap: 4px;
+        margin-top: 6px
+    }
+
+    .app-shell .lobby-settings-card .setting-row,
+    .app-shell .lobby-settings-card .setting-field {
+        margin: 0;
+        gap: 0;
+        font-size: 16px;
+        font-weight: 800
+    }
+
+    .lobby-settings-card .setting-row-grid {
+        gap: 4px 16px;
+        margin: 0
+    }
+
+    .app-shell .lobby-settings-card select {
+        padding: 2px 10px;
+        height: 38px;
+        font-size: 18px
+    }
+
+    .app-shell .lobby-settings-card .toggle-pill {
+        padding: 4px;
+        width: 100%
+    }
+
+    .app-shell .lobby-settings-card .category-chip {
+        padding: 0 9px;
+        font-size: 13px
+    }
+
+    .app-shell .lobby-settings-card textarea {
+        height: 36px;
+        resize: none
+    }
+
+    /* Game */
+    .app-shell:has(.game-page) {
+        padding: 75px 0 72px
+    }
+
+    .app-shell .game-page {
+        width: 1585px;
+        gap: 15px
+    }
+
+    .app-shell .game-header {
+        height: 58px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px
+    }
+
+    .header-left,
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 420px
+    }
+
+    .header-right {
+        justify-content: flex-end;
+        gap: 10px
+    }
+
+    .round-badge,
+    .timer-badge {
+        font-size: 21px;
+        font-weight: 800;
+        padding: 2px 18px;
+        border-radius: 12px;
+        background: #e3efff
+    }
+
+    .round-badge {
+        background: #b9dcff;
+        color: #0a66f0
+    }
+
+    .word-revealed {
+        font-size: 32px;
+        font-weight: 800
+    }
+
+    .word-label {
+        font-size: 21px;
+        font-weight: 800
+    }
+
+    .app-shell .game-layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 319px minmax(0, 1fr) 323px;
+        grid-template-rows: minmax(0, 1fr);
+        gap: 13px;
+        align-items: stretch
+    }
+
+    .app-shell .game-players-panel,
+    .app-shell .game-chat-panel {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 14px 14px;
+        overflow: hidden
+    }
+
+    .game-canvas-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0
+    }
+
+    .app-shell .canvas-wrapper {
+        flex: 1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 6px;
+        overflow: hidden
+    }
+
+    .app-shell .canvas-frame {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        justify-content: center;
+        border: 0
+    }
+
+    .app-shell .drawing-canvas {
+        width: auto;
+        height: 100%;
+        max-width: 100%
+    }
+
+    .app-shell .toolbar-wrapper {
+        flex: none;
+        height: 78px;
+        padding: 0 14px;
+        display: flex;
+        align-items: center
+    }
+
+    .toolbar {
+        width: 100%;
+        flex-wrap: nowrap
+    }
+
+    .app-shell .swatch-grid {
+        grid-template-columns: repeat(8, 26px);
+        gap: 4px
+    }
+
+    .app-shell .swatch-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px
+    }
+
+    .app-shell .tool-btn,
+    .app-shell .size-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+        border-radius: 12px;
+        border: 2px solid #b5ccf5
+    }
+
+    .app-shell .tool-btn.active,
+    .app-shell .size-btn.active {
+        border-color: #0a66f0;
+        background: #e3efff
+    }
+
+    /* Final scoreboard */
+    .app-shell .leaderboard-page {
+        height: 100%;
+        margin: 0 auto;
+        overflow: auto
+    }
+
+    .app-shell .leaderboard-card {
+        padding: 12px 24px
+    }
+}
+
+
+/* Player cards: full name on top, Kick / Ban / Report on their own row */
+.app-shell .player-card {
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    row-gap: 8px
+}
+
+.app-shell .player-meta {
+    flex: 1;
+    min-width: 0
+}
+
+.app-shell .player-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px
+}
+
+.app-shell .player-name {
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.2
+}
+
+.app-shell .player-actions {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px
+}
+
+.app-shell .player-actions .btn-mini {
+    min-width: 62px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 2px solid #b5ccf5;
+    cursor: pointer
+}
+
+.app-shell .player-actions .btn-warn {
+    background: #fff3c4;
+    color: #8a5300;
+    border-color: #f5b700
+}
+
+.app-shell .player-actions .btn-danger {
+    background: #ffe1e1;
+    color: #b00000;
+    border-color: #e04444
+}

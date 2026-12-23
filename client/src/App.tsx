@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { Doodles } from './components/Doodles';
 import { GameProvider, useGame } from './context/GameContext';
 import { Game } from './pages/Game';
 import { Home } from './pages/Home';
@@ -26,6 +28,17 @@ function ToastContainer() {
 function AppContent() {
   const { roomId, phase, connected, reconnecting, connectionError } = useGame();
 
+  // Desktop: scale the 1870x842 design to the window so no page scrolls
+  useEffect(() => {
+    const fit = () => {
+      const z = Math.min(window.innerWidth / 1870, window.innerHeight / 842);
+      document.documentElement.style.setProperty('--z', String(z));
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
   return (
     <div className="app-shell">
       {reconnecting && (
@@ -39,6 +52,7 @@ function AppContent() {
         </div>
       )}
       <ToastContainer />
+      <Doodles />
 
       {!roomId && <Home />}
       {roomId && phase === 'lobby' && <Lobby />}
