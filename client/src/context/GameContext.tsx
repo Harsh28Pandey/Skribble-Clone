@@ -104,13 +104,13 @@ interface GameContextValue {
   createRoom: (
     hostName: string,
     settings: RoomSettings,
-    avatar: AvatarConfig
+    avatar: AvatarConfig,
   ) => Promise<boolean>;
   joinRoom: (
     roomId: string,
     playerName: string,
     avatar: AvatarConfig,
-    spectator?: boolean
+    spectator?: boolean,
   ) => Promise<boolean>;
   leaveRoom: () => void;
   toggleReady: () => void;
@@ -126,7 +126,11 @@ interface GameContextValue {
   chooseWord: (word: string) => void;
   sendGuess: (text: string) => void;
   sendChat: (text: string) => void;
-  addToast: (message: string, variant?: ToastItem['variant']) => void;
+  addToast: (
+    message: string,
+    variant?: ToastItem['variant'],
+    duration?: number,
+  ) => void;
   dismissToast: (id: string) => void;
   toggleSound: () => void;
 }
@@ -136,14 +140,20 @@ const GameContext = createContext<GameContextValue | null>(null);
 export function GameProvider({ children }: { children: ReactNode }) {
   const initialProfile = useRef(loadProfile());
   const [connected, setConnected] = useState<boolean>(socket.connected);
-  const [hasConnectedOnce, setHasConnectedOnce] = useState<boolean>(socket.connected);
+  const [hasConnectedOnce, setHasConnectedOnce] = useState<boolean>(
+    socket.connected,
+  );
   const [wakingBackend, setWakingBackend] = useState<boolean>(false);
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const [playerId, setPlayerId] = useState<string | null>(socket.id ?? null);
-  const [playerName, setPlayerName] = useState<string>(initialProfile.current.name);
-  const [avatar, setAvatar] = useState<AvatarConfig>(initialProfile.current.avatar);
+  const [playerName, setPlayerName] = useState<string>(
+    initialProfile.current.name,
+  );
+  const [avatar, setAvatar] = useState<AvatarConfig>(
+    initialProfile.current.avatar,
+  );
   const [inviteRoomCode, setInviteRoomCode] = useState<string | null>(() =>
-    parseRoomCodeFromPath()
+    parseRoomCodeFromPath(),
   );
 
   const [roomId, setRoomId] = useState<string | null>(null);
@@ -160,8 +170,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [players, setPlayers] = useState<PublicPlayer[]>([]);
   const [settings, setSettings] = useState<RoomSettings>(DEFAULT_SETTINGS);
   const [wordOptions, setWordOptions] = useState<string[]>([]);
-  const [roundEndData, setRoundEndData] = useState<RoundEndPayload | null>(null);
-  const [gameOverData, setGameOverData] = useState<GameOverPayload | null>(null);
+  const [roundEndData, setRoundEndData] = useState<RoundEndPayload | null>(
+    null,
+  );
+  const [gameOverData, setGameOverData] = useState<GameOverPayload | null>(
+    null,
+  );
   const [lastRoundData, setLastRoundData] = useState<{
     word: string;
     strokes: Stroke[];
@@ -189,14 +203,18 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addToast = useCallback(
-    (message: string, variant: ToastItem['variant'] = 'info') => {
+    (
+      message: string,
+      variant: ToastItem['variant'] = 'info',
+      duration = 4000,
+    ) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setToasts((prev) => [...prev.slice(-3), { id, message, variant }]);
       setTimeout(() => {
         dismissToast(id);
-      }, 4000);
+      }, duration);
     },
-    [dismissToast]
+    [dismissToast],
   );
 
   const setProfile = useCallback((name: string, nextAvatar: AvatarConfig) => {
@@ -297,13 +315,17 @@ export function GameProvider({ children }: { children: ReactNode }) {
         }) => {
           if (res?.ok && res.gameState) {
             if (res.playerId) setPlayerId(res.playerId);
-            if (res.playerToken) saveRoomToken(res.gameState.roomId, res.playerToken);
+            if (res.playerToken)
+              saveRoomToken(res.gameState.roomId, res.playerToken);
             applyGameState(res.gameState);
             setInviteRoomCode(null);
             return;
           }
 
-          if (res?.error === 'Room not found.' || res?.error === 'You cannot rejoin this room.') {
+          if (
+            res?.error === 'Room not found.' ||
+            res?.error === 'You cannot rejoin this room.'
+          ) {
             clearRoomToken(code);
             addToast(res.error, 'error');
             setInviteRoomCode(null);
@@ -319,10 +341,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
             }
             setInviteRoomCode(code);
           }
-        }
+        },
       );
     },
-    [addToast, applyGameState, resetRoomState]
+    [addToast, applyGameState, resetRoomState],
   );
 
   useEffect(() => {
@@ -353,15 +375,24 @@ export function GameProvider({ children }: { children: ReactNode }) {
       applyGameState(state);
     };
 
-    const onPlayerJoined = (payload: { player: PublicPlayer; players: PublicPlayer[] }) => {
+    const onPlayerJoined = (payload: {
+      player: PublicPlayer;
+      players: PublicPlayer[];
+    }) => {
       setPlayers(payload.players);
     };
 
-    const onPlayerLeft = (payload: { playerId: string; players: PublicPlayer[] }) => {
+    const onPlayerLeft = (payload: {
+      playerId: string;
+      players: PublicPlayer[];
+    }) => {
       setPlayers(payload.players);
     };
 
-    const onPlayersUpdated = (payload: { players: PublicPlayer[]; hostId?: string }) => {
+    const onPlayersUpdated = (payload: {
+      players: PublicPlayer[];
+      hostId?: string;
+    }) => {
       setPlayers(payload.players);
       if (payload.hostId) {
         setHostId(payload.hostId);
@@ -403,7 +434,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    const onHintUpdate = (payload: { maskedWord: string; hintsRevealed?: number }) => {
+    const onHintUpdate = (payload: {
+      maskedWord: string;
+      hintsRevealed?: number;
+    }) => {
       setMaskedWord(payload.maskedWord);
       if (typeof payload.hintsRevealed === 'number') {
         setHintsRevealed(payload.hintsRevealed);
@@ -450,7 +484,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
           points: [{ x: payload.x, y: payload.y }],
         });
       } else if (payload.type === 'move') {
-        const target = strokesRef.current.find((s) => s.id === payload.strokeId);
+        const target = strokesRef.current.find(
+          (s) => s.id === payload.strokeId,
+        );
         if (target) {
           target.points.push(...payload.points);
         }
@@ -492,14 +528,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const onVotekickUpdate = (payload: VotekickUpdatePayload) => {
       addToast(
         `Votekick against ${payload.targetName}: ${payload.votes}/${payload.needed}`,
-        'info'
+        'info',
       );
     };
 
     const onPlayerReported = (payload: PlayerReportedPayload) => {
       addToast(
         `Report: ${payload.reporterName} reported ${payload.targetName} (${payload.totalReports})`,
-        'info'
+        'info',
       );
     };
 
@@ -590,7 +626,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     (
       hostName: string,
       nextSettings: RoomSettings,
-      chosenAvatar: AvatarConfig
+      chosenAvatar: AvatarConfig,
     ): Promise<boolean> => {
       return new Promise((resolve) => {
         saveProfile(hostName, chosenAvatar);
@@ -614,7 +650,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
               playerToken?: string;
               gameState?: GameStatePayload;
               error?: string;
-            }
+            },
           ) => {
             if (err) {
               addToast('Server timed out. Please try again.', 'error');
@@ -632,11 +668,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
               addToast(res?.error || 'Could not create room.', 'error');
               resolve(false);
             }
-          }
+          },
         );
       });
     },
-    [addToast, applyGameState]
+    [addToast, applyGameState],
   );
 
   const joinRoom = useCallback(
@@ -644,7 +680,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       code: string,
       name: string,
       chosenAvatar: AvatarConfig,
-      spectator = false
+      spectator = false,
     ): Promise<boolean> => {
       return new Promise((resolve) => {
         const cleanCode = code.trim().toUpperCase();
@@ -670,7 +706,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
               playerId?: string;
               playerToken?: string;
               gameState?: GameStatePayload;
-            }
+            },
           ) => {
             if (err) {
               addToast('Server timed out. Please try again.', 'error');
@@ -679,7 +715,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
             }
             if (res?.ok && res.gameState) {
               if (res.playerId) setPlayerId(res.playerId);
-              if (res.playerToken) saveRoomToken(res.gameState.roomId, res.playerToken);
+              if (res.playerToken)
+                saveRoomToken(res.gameState.roomId, res.playerToken);
               setMessages([]);
               applyGameState(res.gameState);
               setInviteRoomCode(null);
@@ -694,11 +731,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
               }
               resolve(false);
             }
-          }
+          },
         );
       });
     },
-    [addToast, applyGameState]
+    [addToast, applyGameState],
   );
 
   const leaveRoom = useCallback(() => {
@@ -739,26 +776,28 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const reportPlayer = useCallback(
     (targetId: string, reason = 'Inappropriate drawing or behavior') => {
       setReportedPlayerIds((prev) =>
-        prev.includes(targetId) ? prev : [...prev, targetId]
+        prev.includes(targetId) ? prev : [...prev, targetId],
       );
       socket.emit('report_player', { targetId, reason });
       addToast('Report submitted.', 'info');
     },
-    [addToast]
+    [addToast],
   );
 
   const listPublicRooms = useCallback((): Promise<PublicRoomInfo[]> => {
     return new Promise((resolve) => {
-      socket.timeout(8000).emit(
-        'list_public_rooms',
-        (err: Error | null, rooms: PublicRoomInfo[]) => {
-          if (err) {
-            resolve([]);
-            return;
-          }
-          resolve(Array.isArray(rooms) ? rooms : []);
-        }
-      );
+      socket
+        .timeout(8000)
+        .emit(
+          'list_public_rooms',
+          (err: Error | null, rooms: PublicRoomInfo[]) => {
+            if (err) {
+              resolve([]);
+              return;
+            }
+            resolve(Array.isArray(rooms) ? rooms : []);
+          },
+        );
     });
   }, []);
 

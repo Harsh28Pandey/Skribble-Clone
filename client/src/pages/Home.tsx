@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { SettingsForm } from '../components/SettingsForm';
 import { useGame } from '../context/GameContext';
 import { AvatarConfig, PublicRoomInfo, RoomSettings } from '../types';
@@ -48,11 +48,22 @@ export function Home() {
   const [loadingRooms, setLoadingRooms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const notifiedInviteRef = useRef<string | null>(null);
+
   useEffect(() => {
     if (inviteRoomCode) {
       setJoinCode(inviteRoomCode);
+      // Ref stops StrictMode from showing the same invite toast twice
+      if (notifiedInviteRef.current !== inviteRoomCode) {
+        notifiedInviteRef.current = inviteRoomCode;
+        addToast(
+          `You were invited to room ${inviteRoomCode}. Enter your name below to jump right in!`,
+          'success',
+          7000,
+        );
+      }
     }
-  }, [inviteRoomCode]);
+  }, [inviteRoomCode, addToast]);
 
   const refreshPublicRooms = async () => {
     if (!connected) return;
@@ -146,13 +157,6 @@ export function Home() {
               <p>A Multiplayer Drawing &amp; Guessing Game</p>
             </div>
           </div>
-
-          {inviteRoomCode && (
-            <div className="invite-banner">
-              You were invited to room <strong>{inviteRoomCode}</strong>. Enter
-              your name below to jump right in!
-            </div>
-          )}
 
           <div className="profile-builder">
             <div className="avatar-preview-wrap">

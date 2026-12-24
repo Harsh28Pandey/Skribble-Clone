@@ -817,8 +817,13 @@ textarea {
     }
 
     .app-shell .lobby-settings-card textarea {
-        height: 36px;
-        resize: none
+        height: 42px;
+        flex: none;
+        padding: 7px 14px;
+        font-size: 16px;
+        line-height: 24px;
+        resize: none;
+        scrollbar-width: none
     }
 
     /* Game */
@@ -1033,4 +1038,31 @@ textarea {
     background: #ffe1e1;
     color: #b00000;
     border-color: #e04444
+}
+
+.app-shell .category-chip.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff
+}
+
+.category-chip.active::before {
+    content: '✓ '
+}
+
+.app-shell .lobby-bottom-controls .btn:disabled {
+    background: #cbd5e1;
+    color: #475569;
+    opacity: 1
+}
+
+.word-count {
+    float: right;
+    color: #15803d
+}
+
+.chat-empty {
+    margin: auto;
+    color: #64748b;
+    text-align: center
 }

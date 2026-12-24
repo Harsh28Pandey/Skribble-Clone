@@ -166,6 +166,7 @@ export function Lobby() {
             messages={messages}
             disabled={false}
             placeholder="Chat while waiting…"
+            emptyText="No messages yet. Say hi 👋"
             onSubmit={sendChat}
           />
         </section>

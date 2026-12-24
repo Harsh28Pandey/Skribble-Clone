@@ -31,7 +31,7 @@ export function SettingsForm({
 }: SettingsFormProps) {
   const updateField = <K extends keyof RoomSettings>(
     key: K,
-    value: RoomSettings[K]
+    value: RoomSettings[K],
   ) => {
     if (disabled) return;
     onChange({ ...settings, [key]: value });
@@ -46,6 +46,10 @@ export function SettingsForm({
       : [...settings.categories, cat];
     updateField('categories', next);
   };
+
+  const customWordCount = settings.customWords
+    .split(',')
+    .filter((word) => word.trim()).length;
 
   return (
     <div className={`settings-form ${disabled ? 'settings-disabled' : ''}`}>
@@ -137,7 +141,9 @@ export function SettingsForm({
             id="setting-wordMode"
             value={settings.wordMode}
             disabled={disabled}
-            onChange={(e) => updateField('wordMode', e.target.value as WordMode)}
+            onChange={(e) =>
+              updateField('wordMode', e.target.value as WordMode)
+            }
           >
             <option value="normal">Normal</option>
             <option value="hidden">Hidden</option>
@@ -200,6 +206,11 @@ export function SettingsForm({
       <div className="setting-field">
         <label htmlFor="setting-customWords">
           Custom Words (comma-separated, optional)
+          {customWordCount > 0 && (
+            <span className="word-count">
+              {customWordCount} {customWordCount === 1 ? 'word' : 'words'} added
+            </span>
+          )}
         </label>
         <textarea
           id="setting-customWords"

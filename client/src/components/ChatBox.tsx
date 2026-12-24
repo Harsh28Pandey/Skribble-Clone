@@ -5,6 +5,7 @@ interface ChatBoxProps {
   messages: ChatMessagePayload[];
   disabled?: boolean;
   placeholder?: string;
+  emptyText?: string;
   onSubmit: (text: string) => void;
 }
 
@@ -12,6 +13,7 @@ export function ChatBox({
   messages,
   disabled = false,
   placeholder = 'Type your guess here…',
+  emptyText,
   onSubmit,
 }: ChatBoxProps) {
   const [input, setInput] = useState('');
@@ -35,6 +37,9 @@ export function ChatBox({
   return (
     <div className="chat-box">
       <div className="chat-messages" ref={listRef}>
+        {messages.length === 0 && emptyText && (
+          <p className="chat-empty">{emptyText}</p>
+        )}
         {messages.map((msg, idx) => (
           <div
             key={`${msg.timestamp ?? idx}-${idx}`}
