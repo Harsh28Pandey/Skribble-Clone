@@ -1,3 +1,16 @@
+import {
+  Brush,
+  Check,
+  Eye,
+  Globe,
+  Link2,
+  Lock,
+  LogOut,
+  MessageSquare,
+  Play,
+  SlidersHorizontal,
+  Users,
+} from 'lucide-react';
 import { useState } from 'react';
 import { ChatBox } from '../components/ChatBox';
 import { PlayerList } from '../components/PlayerList';
@@ -55,16 +68,36 @@ export function Lobby() {
   }
 
   return (
-    <div className="lobby-page">
+    <main className="lobby-page">
       <header className="lobby-topbar card">
         <div className="lobby-title-group">
-          <span className="brand-icon-sm">🎨</span>
+          <div className="lobby-thumb-chip">
+            <img
+              src={
+                settings.isPrivate
+                  ? '/images/mode-private-lounge.jpg'
+                  : '/images/mode-public-arena.jpg'
+              }
+              alt={settings.isPrivate ? 'Private game lounge' : 'Public game arena'}
+            />
+          </div>
           <div>
             <h2>Room Lobby</h2>
             <div className="room-code-display">
-              Code: <strong>{roomId}</strong>
+              <span>Code:</span>
+              <strong>{roomId}</strong>
               <span className="pill-visibility">
-                {settings.isPrivate ? '🔒 Private' : '🌐 Public'}
+                {settings.isPrivate ? (
+                  <>
+                    <Lock size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>Private</span>
+                  </>
+                ) : (
+                  <>
+                    <Globe size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>Public</span>
+                  </>
+                )}
               </span>
             </div>
           </div>
@@ -76,14 +109,25 @@ export function Lobby() {
             className="btn btn-primary"
             onClick={handleCopyInvite}
           >
-            {copied ? '✓ Copied Link!' : '🔗 Copy Invite Link'}
+            {copied ? (
+              <>
+                <Check size={16} strokeWidth={2.3} aria-hidden="true" />
+                <span>Copied Link!</span>
+              </>
+            ) : (
+              <>
+                <Link2 size={16} strokeWidth={2.2} aria-hidden="true" />
+                <span>Copy Invite Link</span>
+              </>
+            )}
           </button>
           <button
             type="button"
             className="btn btn-danger-outline"
             onClick={leaveRoom}
           >
-            Leave Room
+            <LogOut size={16} strokeWidth={2.1} aria-hidden="true" />
+            <span>Leave Room</span>
           </button>
         </div>
       </header>
@@ -92,7 +136,10 @@ export function Lobby() {
         <section className="card lobby-players-card">
           <div className="card-header-row">
             <h3>
-              Players ({players.length}/{settings.maxPlayers})
+              <Users size={17} strokeWidth={2.1} aria-hidden="true" />
+              <span>
+                Players ({players.length}/{settings.maxPlayers})
+              </span>
             </h3>
             {me && (
               <button
@@ -100,7 +147,17 @@ export function Lobby() {
                 className="btn btn-ghost btn-sm"
                 onClick={toggleSpectator}
               >
-                {me.isSpectator ? '🎨 Switch to Player' : '👀 Spectate'}
+                {me.isSpectator ? (
+                  <>
+                    <Brush size={14} strokeWidth={2.1} aria-hidden="true" />
+                    <span>Switch to Player</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye size={14} strokeWidth={2.1} aria-hidden="true" />
+                    <span>Spectate</span>
+                  </>
+                )}
               </button>
             )}
           </div>
@@ -123,7 +180,14 @@ export function Lobby() {
                 className={`btn btn-lg ${me.isReady ? 'btn-warning' : 'btn-success'}`}
                 onClick={toggleReady}
               >
-                {me.isReady ? 'Cancel Ready' : '✓ Ready Up'}
+                {me.isReady ? (
+                  <span>Cancel Ready</span>
+                ) : (
+                  <>
+                    <Check size={17} strokeWidth={2.4} aria-hidden="true" />
+                    <span>Ready Up</span>
+                  </>
+                )}
               </button>
             )}
 
@@ -135,7 +199,8 @@ export function Lobby() {
                   disabled={!canStart}
                   onClick={startGame}
                 >
-                  🚀 Start Game
+                  <Play size={17} strokeWidth={2.3} aria-hidden="true" />
+                  <span>Start Game</span>
                 </button>
                 {startHint && <p className="start-hint">{startHint}</p>}
               </div>
@@ -145,7 +210,10 @@ export function Lobby() {
 
         <section className="card lobby-settings-card">
           <div className="card-header-row">
-            <h3>Game Settings</h3>
+            <h3>
+              <SlidersHorizontal size={17} strokeWidth={2.1} aria-hidden="true" />
+              <span>Game Settings</span>
+            </h3>
             <span className="muted-tag">
               {isHost ? 'You are the host' : 'Host controls settings'}
             </span>
@@ -160,17 +228,20 @@ export function Lobby() {
 
         <section className="card lobby-chat-card">
           <div className="card-header-row">
-            <h3>Lobby Chat</h3>
+            <h3>
+              <MessageSquare size={17} strokeWidth={2.1} aria-hidden="true" />
+              <span>Lobby Chat</span>
+            </h3>
           </div>
           <ChatBox
             messages={messages}
             disabled={false}
             placeholder="Chat while waiting…"
-            emptyText="No messages yet. Say hi 👋"
+            emptyText="No messages yet. Say hello to the lobby."
             onSubmit={sendChat}
           />
         </section>
       </div>
-    </div>
+    </main>
   );
 }

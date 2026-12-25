@@ -1,4 +1,5 @@
 import { PublicPlayer, RoundEndPayload } from '../types';
+import { PlayerAvatar } from './PlayerAvatar';
 
 interface RoundEndOverlayProps {
   data: RoundEndPayload;
@@ -7,16 +8,16 @@ interface RoundEndOverlayProps {
 
 export function RoundEndOverlay({ data, players }: RoundEndOverlayProps) {
   const sorted = [...players].sort(
-    (a, b) => (data.turnPoints[b.id] ?? 0) - (data.turnPoints[a.id] ?? 0)
+    (a, b) => (data.turnPoints[b.id] ?? 0) - (data.turnPoints[a.id] ?? 0),
   );
   const nextDrawerName = data.nextDrawer
     ? players.find((p) => p.id === data.nextDrawer)?.name
     : null;
 
   return (
-    <div className="overlay-backdrop">
+    <div className="overlay-backdrop" role="dialog" aria-modal="true">
       <div className="modal-card round-end-modal">
-        <div className="round-end-eyebrow">Turn Over</div>
+        <div className="round-end-eyebrow">Turn Complete</div>
         <h3>
           The word was <span className="highlight-word">{data.word}</span>
         </h3>
@@ -27,12 +28,7 @@ export function RoundEndOverlay({ data, players }: RoundEndOverlayProps) {
             return (
               <div key={player.id} className="round-end-row">
                 <div className="round-end-player">
-                  <span
-                    className="mini-avatar"
-                    style={{ backgroundColor: player.avatar.color }}
-                  >
-                    {player.avatar.emoji}
-                  </span>
+                  <PlayerAvatar avatar={player.avatar} size="xs" />
                   <span>{player.name}</span>
                 </div>
                 <span className={gained > 0 ? 'pts-plus' : 'pts-zero'}>

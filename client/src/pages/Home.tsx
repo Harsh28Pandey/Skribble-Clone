@@ -1,4 +1,25 @@
+import {
+  ArrowRight,
+  ChevronUp,
+  Clock,
+  Gamepad2,
+  Globe,
+  Lock,
+  Play,
+  PlayCircle,
+  PlusCircle,
+  RefreshCw,
+  RotateCw,
+  Shuffle,
+  SlidersHorizontal,
+  Sparkles,
+  Target,
+  Ticket,
+  Users,
+  Zap,
+} from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import { getAvatarLabel, PlayerAvatar } from '../components/PlayerAvatar';
 import { SettingsForm } from '../components/SettingsForm';
 import { useGame } from '../context/GameContext';
 import { AvatarConfig, PublicRoomInfo, RoomSettings } from '../types';
@@ -53,7 +74,6 @@ export function Home() {
   useEffect(() => {
     if (inviteRoomCode) {
       setJoinCode(inviteRoomCode);
-      // Ref stops StrictMode from showing the same invite toast twice
       if (notifiedInviteRef.current !== inviteRoomCode) {
         notifiedInviteRef.current = inviteRoomCode;
         addToast(
@@ -145,33 +165,74 @@ export function Home() {
   };
 
   return (
-    <div className="home-page">
+    <main className="home-page">
+      <section className="hero-card" aria-label="Skribble Clone Hero">
+        <div className="hero-content">
+          <span className="hero-eyebrow">
+            <Sparkles size={13} strokeWidth={2.3} aria-hidden="true" />
+            <span>Multiplayer Sketch &amp; Guess</span>
+          </span>
+          <h1>
+            Draw Fast. Guess Smarter.{' '}
+            <span className="hero-accent">Win the Arena.</span>
+          </h1>
+          <p className="hero-subtitle">
+            Jump straight into live public lobbies or host a custom squad room
+            with real-time canvas sync, multi-language word banks, and instant
+            replays.
+          </p>
+          <div className="hero-highlights">
+            <span className="hero-highlight-chip">
+              <Users size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Up to 20 Players</span>
+            </span>
+            <span className="hero-highlight-chip">
+              <Globe size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>5 Languages</span>
+            </span>
+            <span className="hero-highlight-chip">
+              <Zap size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Real-Time 60fps Canvas</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <img
+            src="/images/hero-arena.jpg"
+            alt="Stylized digital drawing tablet, stylus, game controller, and trophy in a bright gaming studio"
+          />
+          <div className="hero-visual-overlay" aria-hidden="true" />
+        </div>
+      </section>
+
       <div className="home-grid">
         <section className="card home-main-card">
-          <div className="home-hero">
-            <div className="hero">
-              <b>👑</b>
-              <h1>
-                Skribble <span>Clone</span>
-              </h1>
-              <p>A Multiplayer Drawing &amp; Guessing Game</p>
+          {inviteRoomCode && (
+            <div className="invite-banner">
+              <Ticket size={18} strokeWidth={2.1} aria-hidden="true" />
+              <span>
+                Invite active for room <strong>{inviteRoomCode}</strong>. Enter
+                your nickname below and join!
+              </span>
             </div>
+          )}
+
+          <div className="section-heading-row">
+            <h2>Player Profile &amp; Match Setup</h2>
+            <span className="muted-tag">{getAvatarLabel(selectedAvatar)}</span>
           </div>
 
           <div className="profile-builder">
             <div className="avatar-preview-wrap">
-              <div
-                className="avatar-preview"
-                style={{ backgroundColor: selectedAvatar.color }}
-              >
-                <span>{selectedAvatar.emoji}</span>
-              </div>
+              <PlayerAvatar avatar={selectedAvatar} size="lg" />
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
                 onClick={cycleRandomAvatar}
               >
-                🔀 Randomize
+                <Shuffle size={14} strokeWidth={2.1} aria-hidden="true" />
+                <span>Randomize</span>
               </button>
             </div>
 
@@ -189,11 +250,12 @@ export function Home() {
                 className="text-input"
               />
 
-              <div className="avatar-palette">
+              <div className="avatar-palette" role="group" aria-label="Choose player emblem">
                 {AVATAR_OPTIONS.map((item) => {
                   const active =
                     item.emoji === selectedAvatar.emoji &&
                     item.color === selectedAvatar.color;
+                  const label = getAvatarLabel(item);
                   return (
                     <button
                       key={item.emoji}
@@ -201,9 +263,11 @@ export function Home() {
                       className={`avatar-chip ${active ? 'active' : ''}`}
                       style={{ backgroundColor: item.color }}
                       onClick={() => setSelectedAvatar(item)}
-                      title={`Pick ${item.emoji}`}
+                      title={label}
+                      aria-label={`Pick ${label}`}
+                      aria-pressed={active}
                     >
-                      {item.emoji}
+                      <PlayerAvatar avatar={item} size="xs" />
                     </button>
                   );
                 })}
@@ -211,100 +275,156 @@ export function Home() {
             </div>
           </div>
 
-          <div className="home-bottom">
-            <div className="home-actions">
-              <div className="home-cta-group">
-                <button
-                  type="button"
-                  className="btn btn-success btn-lg"
-                  disabled={!connected || submitting}
-                  onClick={handlePlayPublic}
-                >
-                  ▶ Play Now
-                </button>
+          <div className="mode-cards-grid">
+            <article className="mode-card">
+              <div className="mode-thumb-wrap">
+                <img
+                  src="/images/mode-public-arena.jpg"
+                  alt="Multiplayer public drawing arena with player pawns around a canvas stage"
+                />
+                <span className="mode-thumb-badge is-primary">
+                  <Globe size={12} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Quick Match</span>
+                </span>
+              </div>
+              <div className="mode-card-body">
+                <h3>Public Arena</h3>
+                <p>
+                  Join an active public room right away or launch an open match.
+                </p>
                 <button
                   type="button"
                   className="btn btn-primary btn-lg"
                   disabled={!connected || submitting}
-                  onClick={handleCreatePrivate}
+                  onClick={handlePlayPublic}
                 >
-                  🔗 Create Private Room
+                  <Play size={16} strokeWidth={2.3} aria-hidden="true" />
+                  <span>Play Now</span>
                 </button>
               </div>
+            </article>
 
-              <div className="custom-create-toggle">
+            <article className="mode-card">
+              <div className="mode-thumb-wrap">
+                <img
+                  src="/images/mode-private-lounge.jpg"
+                  alt="Private squad gaming lounge desk with controller, sketchpad, and VIP shield"
+                />
+                <span className="mode-thumb-badge is-secondary">
+                  <Lock size={12} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Friends Only</span>
+                </span>
+              </div>
+              <div className="mode-card-body">
+                <h3>Private Squad Room</h3>
+                <p>
+                  Host an invite-only lobby with custom rules and word packs.
+                </p>
                 <button
                   type="button"
-                  className="link-btn"
-                  onClick={() => setShowCreateSettings((s) => !s)}
+                  className="btn btn-secondary-accent btn-lg"
+                  disabled={!connected || submitting}
+                  onClick={handleCreatePrivate}
                 >
-                  {showCreateSettings
-                    ? '▲ Hide Custom Room Settings'
-                    : '⚙️ Customize Room Settings Before Creating'}
+                  <PlusCircle size={16} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Create Private Room</span>
                 </button>
               </div>
+            </article>
+          </div>
+
+          <div className="custom-create-toggle">
+            <button
+              type="button"
+              className="link-btn"
+              onClick={() => setShowCreateSettings((s) => !s)}
+            >
+              {showCreateSettings ? (
+                <>
+                  <ChevronUp size={16} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Hide Custom Room Settings</span>
+                </>
+              ) : (
+                <>
+                  <SlidersHorizontal size={15} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Customize Room Settings Before Creating</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {showCreateSettings && (
+            <div className="home-settings-box">
+              <SettingsForm
+                settings={createSettings}
+                onChange={setCreateSettings}
+              />
+            </div>
+          )}
+
+          <form className="join-code-form" onSubmit={handleJoinWithCode}>
+            <label htmlFor="room-code-input" className="field-label">
+              Join with Room Code
+            </label>
+            <div className="join-input-row">
+              <input
+                id="room-code-input"
+                type="text"
+                maxLength={8}
+                placeholder="e.g. ABC234"
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                className="text-input code-input"
+              />
+              <button
+                type="submit"
+                className="btn btn-warning"
+                disabled={!connected || submitting}
+              >
+                <span>Join Room</span>
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+              </button>
             </div>
 
-            {showCreateSettings && (
-              <div className="home-settings-box">
-                <SettingsForm
-                  settings={createSettings}
-                  onChange={setCreateSettings}
-                />
-              </div>
-            )}
-
-            <form className="join-code-form" onSubmit={handleJoinWithCode}>
-              <label htmlFor="room-code-input" className="field-label">
-                Join with Room Code
-              </label>
-              <div className="join-input-row">
-                <input
-                  id="room-code-input"
-                  type="text"
-                  maxLength={8}
-                  placeholder="e.g. ABC234"
-                  value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                  className="text-input code-input"
-                />
-                <button
-                  type="submit"
-                  className="btn btn-warning"
-                  disabled={!connected || submitting}
-                >
-                  Join Room
-                </button>
-              </div>
-
-              <label className="spectator-checkbox">
-                <input
-                  type="checkbox"
-                  checked={joinAsSpectator}
-                  onChange={(e) => setJoinAsSpectator(e.target.checked)}
-                />
-                <span>Join as Spectator (watch & chat without drawing)</span>
-              </label>
-            </form>
-          </div>
+            <label className="spectator-checkbox">
+              <input
+                type="checkbox"
+                checked={joinAsSpectator}
+                onChange={(e) => setJoinAsSpectator(e.target.checked)}
+              />
+              <span>Join as Spectator (watch &amp; chat without drawing)</span>
+            </label>
+          </form>
         </section>
 
         <section className="card public-rooms-card">
           <div className="card-header-row">
-            <h2>Public Rooms</h2>
+            <h2>
+              <Globe size={18} strokeWidth={2.1} aria-hidden="true" />
+              <span>Public Rooms</span>
+              <span className="muted-tag">{publicRooms.length}</span>
+            </h2>
             <button
               type="button"
               className="btn btn-ghost btn-sm"
               onClick={refreshPublicRooms}
               disabled={!connected || loadingRooms}
             >
-              {loadingRooms ? 'Refreshing…' : '↻ Refresh'}
+              <RefreshCw
+                size={14}
+                strokeWidth={2.2}
+                className={loadingRooms ? 'spin-icon' : ''}
+                aria-hidden="true"
+              />
+              <span>{loadingRooms ? 'Refreshing…' : 'Refresh'}</span>
             </button>
           </div>
 
           {publicRooms.length === 0 ? (
             <div className="empty-rooms">
-              <span className="empty-icon">👥</span>
+              <div className="empty-icon-wrap" aria-hidden="true">
+                <Gamepad2 size={26} strokeWidth={2} />
+              </div>
               <p>No active public rooms right now.</p>
               <p className="muted">
                 Click <strong>Play Now</strong> to start a new public lobby!
@@ -320,15 +440,43 @@ export function Home() {
                       <div className="public-room-title">
                         <strong>{room.hostName}&apos;s Room</strong>
                         <span className="code-tag">{room.roomId}</span>
+                        <span
+                          className={`room-status-pill ${
+                            room.inGame ? 'in-game' : 'in-lobby'
+                          }`}
+                        >
+                          {room.inGame ? (
+                            <>
+                              <PlayCircle size={12} strokeWidth={2.2} aria-hidden="true" />
+                              <span>In Game</span>
+                            </>
+                          ) : (
+                            <>
+                              <Clock size={12} strokeWidth={2.2} aria-hidden="true" />
+                              <span>Lobby</span>
+                            </>
+                          )}
+                        </span>
                       </div>
                       <div className="public-room-meta">
                         <span>
-                          👥 {room.players}/{room.maxPlayers}
+                          <Users size={13} strokeWidth={2.1} aria-hidden="true" />
+                          <span>
+                            {room.players}/{room.maxPlayers}
+                          </span>
                         </span>
-                        <span>🔄 {room.rounds} rounds</span>
-                        <span>🎯 {room.wordMode}</span>
-                        <span>🌍 {room.language.toUpperCase()}</span>
-                        <span>{room.inGame ? '🎨 In Game' : '⏳ Lobby'}</span>
+                        <span>
+                          <RotateCw size={13} strokeWidth={2.1} aria-hidden="true" />
+                          <span>{room.rounds} rounds</span>
+                        </span>
+                        <span>
+                          <Target size={13} strokeWidth={2.1} aria-hidden="true" />
+                          <span>{room.wordMode}</span>
+                        </span>
+                        <span>
+                          <Globe size={13} strokeWidth={2.1} aria-hidden="true" />
+                          <span>{room.language.toUpperCase()}</span>
+                        </span>
                       </div>
                     </div>
                     <button
@@ -357,6 +505,6 @@ export function Home() {
           )}
         </section>
       </div>
-    </div>
+    </main>
   );
 }

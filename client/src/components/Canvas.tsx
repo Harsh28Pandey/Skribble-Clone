@@ -104,9 +104,25 @@ export function Canvas({ isDrawer, canDraw, color, size, tool }: CanvasProps) {
     };
   }, [getContext2d, strokesRef, subscribeCanvas]);
 
+  useEffect(() => {
+    if (!isDrawer || !canDraw) {
+      drawingRef.current = false;
+      activePointerIdRef.current = null;
+      lastLocalPointRef.current = null;
+      pendingMovePointsRef.current = [];
+      if (flushTimerRef.current !== null) {
+        window.clearTimeout(flushTimerRef.current);
+        flushTimerRef.current = null;
+      }
+    }
+  }, [isDrawer, canDraw]);
+
   const toLogicalPoint = (e: PointerEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      return { x: 0, y: 0 };
+    }
     const x = ((e.clientX - rect.left) * LOGICAL_WIDTH) / rect.width;
     const y = ((e.clientY - rect.top) * LOGICAL_HEIGHT) / rect.height;
     return {
@@ -131,7 +147,7 @@ export function Canvas({ isDrawer, canDraw, color, size, tool }: CanvasProps) {
   const effectiveColor = tool === 'eraser' ? '#FFFFFF' : color;
 
   const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawer || !canDraw || e.button > 0) return;
+    if (!isDrawer || !canDraw || !e.isPrimary || e.button > 0) return;
     const canvas = canvasRef.current;
     const ctx = getContext2d();
     if (!canvas || !ctx) return;

@@ -1,3 +1,4 @@
+import { Eraser, PaintBucket, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { DrawTool } from '../types';
 
 export const COLOR_SWATCHES = [
@@ -59,6 +60,7 @@ export function Toolbar({
             }`}
             style={{ backgroundColor: swatch }}
             title={`Color ${swatch}`}
+            aria-label={`Select color ${swatch}`}
             onClick={() => {
               onColorChange(swatch);
               if (tool === 'eraser') {
@@ -76,25 +78,28 @@ export function Toolbar({
           type="button"
           className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
           title="Brush"
+          aria-label="Brush tool"
           onClick={() => onToolChange('pen')}
         >
-          ✏️
+          <Pencil size={18} strokeWidth={2.1} aria-hidden="true" />
         </button>
         <button
           type="button"
           className={`tool-btn ${tool === 'eraser' ? 'active' : ''}`}
           title="Eraser"
+          aria-label="Eraser tool"
           onClick={() => onToolChange('eraser')}
         >
-          🧽
+          <Eraser size={18} strokeWidth={2.1} aria-hidden="true" />
         </button>
         <button
           type="button"
           className={`tool-btn ${tool === 'fill' ? 'active' : ''}`}
           title="Fill Bucket"
+          aria-label="Fill bucket tool"
           onClick={() => onToolChange('fill')}
         >
-          🪣
+          <PaintBucket size={18} strokeWidth={2.1} aria-hidden="true" />
         </button>
       </div>
 
@@ -107,13 +112,14 @@ export function Toolbar({
             type="button"
             className={`size-btn ${size === item.size ? 'active' : ''}`}
             title={`${item.label} (${item.size}px)`}
+            aria-label={`${item.label} brush size`}
             onClick={() => onSizeChange(item.size)}
           >
             <span
               className="size-dot"
               style={{
-                width: Math.max(6, Math.min(22, item.size * 0.7)),
-                height: Math.max(6, Math.min(22, item.size * 0.7)),
+                width: Math.max(6, Math.min(20, item.size * 0.65)),
+                height: Math.max(6, Math.min(20, item.size * 0.65)),
                 backgroundColor: tool === 'eraser' ? '#94a3b8' : color,
               }}
             />
@@ -128,17 +134,19 @@ export function Toolbar({
           type="button"
           className="tool-btn"
           title="Undo (Ctrl+Z)"
+          aria-label="Undo last stroke"
           onClick={onUndo}
         >
-          ↩️
+          <Undo2 size={18} strokeWidth={2.1} aria-hidden="true" />
         </button>
         <button
           type="button"
           className="tool-btn btn-clear-canvas"
           title="Clear Canvas"
+          aria-label="Clear canvas"
           onClick={onClear}
         >
-          🗑️
+          <Trash2 size={18} strokeWidth={2.1} aria-hidden="true" />
         </button>
       </div>
     </div>

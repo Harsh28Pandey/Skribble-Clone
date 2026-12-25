@@ -278,7 +278,7 @@ export class Game {
     );
 
     for (const player of this.room.players.values()) {
-      if (player.id !== this.currentDrawerId) {
+      if (player.id !== this.currentDrawerId && !player.hasGuessed) {
         this.room.emitToPlayer(player.id, 'hint_update', {
           maskedWord,
           hintsRevealed: this.hintsRevealed,
@@ -720,7 +720,6 @@ export class Game {
     if (this.phase === 'game_over' || this.phase === 'lobby') return;
 
     const wasDrawer = this.currentDrawerId === playerId;
-    this.turnOrder = this.turnOrder.filter((id, idx) => idx <= this.turnIndex || id !== playerId);
 
     if (wasDrawer && (this.phase === 'choosing_word' || this.phase === 'drawing')) {
       const player = this.room.players.get(playerId);
@@ -854,7 +853,7 @@ export class Game {
       state.wordOptions = this.wordOptions;
     }
 
-    if (isDrawer && this.currentWord) {
+    if (canSeeWord && this.currentWord) {
       state.word = this.currentWord;
     }
 

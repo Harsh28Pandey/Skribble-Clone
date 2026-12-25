@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ChatMessagePayload } from '../types';
 
@@ -77,8 +78,10 @@ export function ChatBox({
           type="submit"
           className="btn btn-primary btn-sm"
           disabled={disabled || !input.trim()}
+          aria-label="Send message"
         >
-          Send
+          <Send size={14} strokeWidth={2.2} aria-hidden="true" />
+          <span>Send</span>
         </button>
       </form>
     </div>

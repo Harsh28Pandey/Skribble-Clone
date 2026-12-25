@@ -1,3 +1,4 @@
+import { Check, Globe, Lock } from 'lucide-react';
 import { RoomSettings, WordCategory, WordLanguage, WordMode } from '../types';
 
 const LANGUAGE_OPTIONS: Array<{ value: WordLanguage; label: string }> = [
@@ -56,7 +57,7 @@ export function SettingsForm({
       <div className="setting-row">
         <label htmlFor="setting-maxPlayers">
           <span>Max Players</span>
-          <strong>{settings.maxPlayers}</strong>
+          <span className="setting-value-pill">{settings.maxPlayers}</span>
         </label>
         <input
           id="setting-maxPlayers"
@@ -72,7 +73,7 @@ export function SettingsForm({
       <div className="setting-row">
         <label htmlFor="setting-rounds">
           <span>Rounds</span>
-          <strong>{settings.rounds}</strong>
+          <span className="setting-value-pill">{settings.rounds}</span>
         </label>
         <input
           id="setting-rounds"
@@ -88,7 +89,7 @@ export function SettingsForm({
       <div className="setting-row">
         <label htmlFor="setting-drawTime">
           <span>Draw Time</span>
-          <strong>{settings.drawTime}s</strong>
+          <span className="setting-value-pill">{settings.drawTime}s</span>
         </label>
         <input
           id="setting-drawTime"
@@ -179,7 +180,17 @@ export function SettingsForm({
           className={`toggle-pill ${settings.isPrivate ? 'private' : 'public'}`}
           onClick={() => updateField('isPrivate', !settings.isPrivate)}
         >
-          {settings.isPrivate ? '🔒 Private' : '🌐 Public'}
+          {settings.isPrivate ? (
+            <>
+              <Lock size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Private Room (Invite Only)</span>
+            </>
+          ) : (
+            <>
+              <Globe size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Public Room (Listed in Browser)</span>
+            </>
+          )}
         </button>
       </div>
 
@@ -196,7 +207,8 @@ export function SettingsForm({
                 className={`category-chip ${active ? 'active' : ''}`}
                 onClick={() => toggleCategory(cat.value)}
               >
-                {cat.label}
+                {active && <Check size={12} strokeWidth={2.5} aria-hidden="true" />}
+                <span>{cat.label}</span>
               </button>
             );
           })}
@@ -205,7 +217,7 @@ export function SettingsForm({
 
       <div className="setting-field">
         <label htmlFor="setting-customWords">
-          Custom Words (comma-separated, optional)
+          <span>Custom Words (comma-separated, optional)</span>
           {customWordCount > 0 && (
             <span className="word-count">
               {customWordCount} {customWordCount === 1 ? 'word' : 'words'} added

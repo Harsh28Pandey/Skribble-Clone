@@ -1,3 +1,5 @@
+import { Clock } from 'lucide-react';
+
 interface WordChoiceModalProps {
   options: string[];
   timeLeft: number;
@@ -10,11 +12,14 @@ export function WordChoiceModal({
   onSelect,
 }: WordChoiceModalProps) {
   return (
-    <div className="overlay-backdrop">
+    <div className="overlay-backdrop" role="dialog" aria-modal="true">
       <div className="modal-card word-choice-modal">
-        <div className="modal-timer-pill">{timeLeft}s</div>
+        <div className="modal-timer-pill">
+          <Clock size={14} strokeWidth={2.2} aria-hidden="true" />
+          <span>{timeLeft}s</span>
+        </div>
         <h3>Choose a Word to Draw</h3>
-        <p className="muted">Pick quickly or one will be chosen automatically.</p>
+        <p className="muted">Pick quickly or one will be selected automatically.</p>
         <div className="word-options-grid">
           {options.map((option) => (
             <button

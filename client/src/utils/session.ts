@@ -83,6 +83,6 @@ export function loadProfile(): StoredProfile {
 }
 
 export function parseRoomCodeFromPath(pathname = window.location.pathname): string | null {
-  const match = pathname.match(/^\/room\/([A-Za-z0-9]{4,10})\/?$/);
+  const match = pathname.match(/^\/room\/([A-Za-z0-9_-]{1,20})\/?$/);
   return match ? match[1].toUpperCase() : null;
 }

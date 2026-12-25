@@ -1,3 +1,14 @@
+import {
+  Clock,
+  Film,
+  Link2,
+  LogOut,
+  MessageSquare,
+  Sparkles,
+  Users,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from '../components/Canvas';
 import { ChatBox } from '../components/ChatBox';
@@ -139,7 +150,8 @@ export function Game() {
               phase === 'drawing' && timeLeft <= 10 ? 'timer-urgent' : ''
             }`}
           >
-            ⏱️ {timeLeft}s
+            <Clock size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>{timeLeft}s</span>
           </div>
         </div>
 
@@ -162,7 +174,8 @@ export function Game() {
               title="Replay last round"
               onClick={() => setShowReplay(true)}
             >
-              🎞️ Replay
+              <Film size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Replay</span>
             </button>
           )}
           <button
@@ -171,31 +184,43 @@ export function Game() {
             title="Copy invite link"
             onClick={handleCopyInvite}
           >
-            🔗 {roomId}
+            <Link2 size={14} strokeWidth={2.1} aria-hidden="true" />
+            <span>{roomId}</span>
           </button>
           <button
             type="button"
             className="btn btn-ghost btn-sm"
             title={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
+            aria-label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
             onClick={toggleSound}
           >
-            {soundEnabled ? '🔊' : '🔇'}
+            {soundEnabled ? (
+              <Volume2 size={15} strokeWidth={2.1} aria-hidden="true" />
+            ) : (
+              <VolumeX size={15} strokeWidth={2.1} aria-hidden="true" />
+            )}
           </button>
           <button
             type="button"
             className="btn btn-danger-outline btn-sm"
             onClick={leaveRoom}
           >
-            Leave
+            <LogOut size={14} strokeWidth={2.1} aria-hidden="true" />
+            <span>Leave</span>
           </button>
         </div>
       </header>
 
       <main className="game-layout">
         <aside className="card game-players-panel">
-          <h3>
-            Players ({players.length}/{settings.maxPlayers})
-          </h3>
+          <div className="panel-heading">
+            <h3>
+              <Users size={16} strokeWidth={2.1} aria-hidden="true" />
+              <span>
+                Players ({players.length}/{settings.maxPlayers})
+              </span>
+            </h3>
+          </div>
           <PlayerList
             players={players}
             currentPlayerId={playerId}
@@ -222,7 +247,8 @@ export function Game() {
 
             {!isDrawer && phase === 'choosing_word' && (
               <div className="canvas-status-banner">
-                {drawerName} is picking a word…
+                <Sparkles size={15} strokeWidth={2.2} aria-hidden="true" />
+                <span>{drawerName} is choosing a word…</span>
               </div>
             )}
           </div>
@@ -244,7 +270,12 @@ export function Game() {
         </section>
 
         <aside className="card game-chat-panel">
-          <h3>Lobby Chat</h3>
+          <div className="panel-heading">
+            <h3>
+              <MessageSquare size={16} strokeWidth={2.1} aria-hidden="true" />
+              <span>Game Chat</span>
+            </h3>
+          </div>
           <ChatBox
             messages={messages}
             disabled={false}

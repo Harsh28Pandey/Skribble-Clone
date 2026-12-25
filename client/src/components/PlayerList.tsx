@@ -1,4 +1,6 @@
+import { Check, Crown, Eye, Flag, Pencil } from 'lucide-react';
 import { PublicPlayer } from '../types';
+import { PlayerAvatar } from './PlayerAvatar';
 
 interface PlayerListProps {
   players: PublicPlayer[];
@@ -53,12 +55,7 @@ export function PlayerList({
           >
             {inGame && <span className="player-rank">#{rank}</span>}
 
-            <div
-              className="player-avatar"
-              style={{ backgroundColor: player.avatar.color }}
-            >
-              <span>{player.avatar.emoji}</span>
-            </div>
+            <PlayerAvatar avatar={player.avatar} size="sm" />
 
             <div className="player-meta">
               <div className="player-name-row">
@@ -67,18 +64,30 @@ export function PlayerList({
                   {isMe && <span className="tag-you"> (You)</span>}
                 </span>
                 {player.isHost && (
-                  <span className="badge-icon" title="Room Host">
-                    👑
+                  <span
+                    className="badge-role-icon is-host"
+                    title="Room Host"
+                    aria-label="Room Host"
+                  >
+                    <Crown size={12} strokeWidth={2.2} aria-hidden="true" />
                   </span>
                 )}
                 {isDrawer && (
-                  <span className="badge-icon drawer-pencil" title="Drawing">
-                    ✏️
+                  <span
+                    className="badge-role-icon is-drawer"
+                    title="Drawing"
+                    aria-label="Currently drawing"
+                  >
+                    <Pencil size={12} strokeWidth={2.2} aria-hidden="true" />
                   </span>
                 )}
                 {player.hasGuessed && (
-                  <span className="badge-guessed" title="Guessed!">
-                    ✓
+                  <span
+                    className="badge-guessed"
+                    title="Guessed the word"
+                    aria-label="Guessed the word"
+                  >
+                    <Check size={12} strokeWidth={2.6} aria-hidden="true" />
                   </span>
                 )}
               </div>
@@ -97,15 +106,23 @@ export function PlayerList({
                       player.isSpectator
                         ? 'spectator'
                         : player.isReady
-                        ? 'ready'
-                        : 'waiting'
+                          ? 'ready'
+                          : 'waiting'
                     }`}
                   >
-                    {player.isSpectator
-                      ? '👀 Spectator'
-                      : player.isReady
-                      ? '✓ Ready'
-                      : 'Waiting'}
+                    {player.isSpectator ? (
+                      <>
+                        <Eye size={11} strokeWidth={2.2} aria-hidden="true" />
+                        <span>Spectator</span>
+                      </>
+                    ) : player.isReady ? (
+                      <>
+                        <Check size={11} strokeWidth={2.5} aria-hidden="true" />
+                        <span>Ready</span>
+                      </>
+                    ) : (
+                      <span>Waiting</span>
+                    )}
                   </span>
                 )}
 
@@ -153,9 +170,14 @@ export function PlayerList({
                     disabled={isReported}
                     className="btn-mini btn-report"
                     title={isReported ? 'Reported' : 'Report player'}
+                    aria-label={isReported ? 'Reported' : `Report ${player.name}`}
                     onClick={() => onReport(player.id)}
                   >
-                    {isReported ? '✓' : '🚩'}
+                    {isReported ? (
+                      <Check size={12} strokeWidth={2.4} aria-hidden="true" />
+                    ) : (
+                      <Flag size={12} strokeWidth={2.1} aria-hidden="true" />
+                    )}
                   </button>
                 )}
               </div>

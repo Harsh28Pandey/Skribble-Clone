@@ -1,3 +1,4 @@
+import { Film, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Stroke } from '../types';
 import {
@@ -65,7 +66,7 @@ export function ReplayModal({ word, strokes, onClose }: ReplayModalProps) {
             stroke.points[i - 1],
             stroke.points[i],
             color,
-            stroke.size
+            stroke.size,
           );
         }
         pointIdx = end;
@@ -86,14 +87,18 @@ export function ReplayModal({ word, strokes, onClose }: ReplayModalProps) {
   }, [strokes]);
 
   return (
-    <div className="overlay-backdrop" onClick={onClose}>
+    <div className="overlay-backdrop" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-card replay-modal" onClick={(e) => e.stopPropagation()}>
         <div className="card-header-row">
           <h3>
-            Last Round Replay: <span className="highlight-word">{word}</span>
+            <Film size={18} strokeWidth={2.1} aria-hidden="true" />
+            <span>
+              Last Round Replay: <span className="highlight-word">{word}</span>
+            </span>
           </h3>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
-            ✕ Close
+            <X size={15} strokeWidth={2.2} aria-hidden="true" />
+            <span>Close</span>
           </button>
         </div>
         <canvas
